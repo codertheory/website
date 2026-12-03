@@ -5,10 +5,8 @@
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
 	"name": "codertheory-website",
-	// The Worker is reached only through its custom domains. A workers.dev URL
-	// or a per-version preview URL would serve it without Cloudflare Access in
-	// front, so both are off. (The admin host also checks the Access JWT
-	// itself, so it stays closed either way.)
+	// The Worker is reached only through its custom domains, so workers.dev
+	// and per-version preview URLs are off.
 	"workers_dev": false,
 	"preview_urls": false,
 	// Plain runtime variables have to live here, not in the dashboard. Every
@@ -19,21 +17,9 @@
 	// Both of these are public by design: the Turnstile site key is rendered
 	// into the contact page's HTML, and a PostHog phc_ key is a write-only
 	// ingest key that ships to every browser. Neither is a secret.
-	//
-	// The Cloudflare Access team domain and application AUD tag are read by
-	// server/utils/access-jwt.ts to verify the Access JWT on the admin host.
-	// Neither is secret: the AUD is carried inside every Access token.
-	//
-	// The commit name and email are the author Nuxt Studio writes on its
-	// commits (#12): the GitHub noreply identity already on every commit in
-	// this repository. Studio sign-in fails closed if either is missing.
 	"vars": {
 		"NUXT_PUBLIC_TURNSTILE_SITE_KEY": "0x4AAAAAADjfnMcMVv_b_aNI",
-		"NUXT_PUBLIC_POSTHOG_KEY": "phc_BGjJ2x7icbv3KQvyE27CLNXvriiE8dafsQZaDwQAdzx3",
-		"NUXT_ACCESS_TEAM_DOMAIN": "red-morning-447d.cloudflareaccess.com",
-		"NUXT_ACCESS_AUD": "ddd118339e52fd300fe45c8d8f8f9c0c1cc79cbc6df3a5510e294062f9e42bf8",
-		"NUXT_STUDIO_COMMIT_NAME": "Lucas",
-		"NUXT_STUDIO_COMMIT_EMAIL": "13612932+LucasCoderT@users.noreply.github.com"
+		"NUXT_PUBLIC_POSTHOG_KEY": "phc_BGjJ2x7icbv3KQvyE27CLNXvriiE8dafsQZaDwQAdzx3"
 	},
 	"kv_namespaces": [
 		{
