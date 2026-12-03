@@ -1,6 +1,6 @@
 ---
 title: Uses
-lede: The tools I actually reach for, not the ones I mean to learn.
+lede: Not the ones I keep meaning to learn.
 updatedAt: 2026-09-15
 ---
 
@@ -40,18 +40,18 @@ site only one person edits.
 ## Infrastructure
 
 **Cloudflare Workers** hosts this site, with KV for cached stats and R2 for
-build artifacts. The free tier is genuinely generous and deploys take seconds.
+build artifacts. The free tier is generous and deploys take seconds.
 
 **AWS** for work that needs it: ECS, RDS, SageMaker. Most of my professional
 infrastructure experience lives here rather than on Cloudflare.
 
 **GitHub Actions** for CI. Tests on every push, builds on every tag.
 
-## Small things that earn their keep
+## Small things I keep using
 
-- **uv** for Python. It made virtualenv management a non-problem.
+- **uv** for Python. I stopped thinking about virtualenvs once I switched to it.
 - **XcodeGen**, so an Xcode project file is generated from a YAML file instead
-  of being a merge conflict waiting to happen.
+  of a file that conflicts on every merge.
 - **Sparkle** for shipping updates to Mac apps distributed outside the store.
 - **Resend** for transactional email, including the form on the contact page.
 - **Turnstile** in front of that form, because the alternative is spam.

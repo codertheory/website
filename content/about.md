@@ -34,6 +34,6 @@ ctaLabel: Say hello
 
 I'm Lucas, a self-taught full-stack developer who'd rather teach you the *why* than hand you the answer.
 
-Over 7 years building web applications, mostly Python (Django, FastAPI) on the back and Vue/Nuxt or React on the front, with the AWS underneath it. Lately I have been deep in Kotlin Multiplatform and Swift, shipping a manga reader to iOS and Android.
+Over 7 years building web applications, mostly Python (Django, FastAPI) on the back and Vue/Nuxt or React on the front, with AWS underneath. Lately I have been deep in Kotlin Multiplatform and Swift, shipping a manga reader to iOS and Android.
 
 Codertheory is where I keep the things I make and the things I think out loud about. Take whatever is useful.

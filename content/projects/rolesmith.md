@@ -73,7 +73,7 @@ During the call, the old InterviewHelper part takes over. It listens to both sid
 
 The Mac Studio on my desk does the background work, the scans and the scoring and the pack building. My laptop is where I usually read and apply. iCloud keeps one library in step between them, and either Mac can take over the background role if the other one is off.
 
-Notifications are mine to shape. Every kind has its own hours, days and what happens outside them, and nothing interrupts while I am on a call.
+I set how notifications behave. Every kind has its own hours, days and what happens outside them, and nothing interrupts while I am on a call.
 
 ## Under the hood
 

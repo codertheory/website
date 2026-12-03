@@ -2,7 +2,7 @@
 title: Privacy policy
 eyebrow: Legal
 updatedAt: 2026-09-15
-lede: Short version — I count page views and nothing else, I don't sell anything about you, and the apps I make do as little with your data as they can get away with.
+lede: Short version: I count page views and nothing else, I don't sell anything about you, and the apps I make do as little with your data as they can get away with.
 ---
 
 ## What I collect
@@ -15,7 +15,7 @@ The contact form sends your message to my inbox, and nothing else happens to it.
 
 ## About my apps
 
-Each app I publish has its own data story, and I try to keep them all simple: data lives on your device or in your iCloud account. Nothing flows back to me unless you opt in to crash reports or you reach out to me directly.
+Each app I publish handles data its own way, and I try to keep them all simple. Data lives on your device or in your iCloud account. Nothing flows back to me unless you opt in to crash reports or you reach out to me directly.
 
 ## Kids
 

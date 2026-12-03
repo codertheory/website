@@ -24,19 +24,19 @@
             dir: 'projects',
             arg: './projects',
             comment: "# nothing shipped yet, and that's fine.",
-            headline: 'An empty directory is honest.',
-            body: "I'd rather show you nothing than ship filler. The next thing is in progress and usually closer than it looks.",
+            headline: 'Nothing here yet.',
+            body: "I'd rather show nothing than put filler here. The next thing is in progress.",
             primary: { to: '/blog', label: 'Read recent posts' },
-            secondary: { to: '/about', label: "What I'm doing now" }
+            secondary: { to: '/now', label: "What I'm doing now" }
         },
         blog: {
             dir: 'blog',
             arg: './posts',
             comment: '# no posts yet, drafts in ~/notebooks.',
-            headline: 'An empty page is also a page.',
-            body: "I write less and re-read more than I'd like to admit. New posts arrive when they're actually worth your time.",
+            headline: 'No posts yet.',
+            body: "I haven't written anything I want to publish yet. When I do, it will show up here.",
             primary: { to: '/projects', label: 'Browse projects' },
-            secondary: { to: '/about', label: "What I'm doing now" }
+            secondary: { to: '/now', label: "What I'm doing now" }
         }
     } as const
 
