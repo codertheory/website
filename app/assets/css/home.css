@@ -208,12 +208,12 @@
   .contrib-stat { display: flex; flex-direction: column-reverse; align-items: center; gap: 0; }
   .contrib-stat dd, .contrib-stat dt { text-align: center; }
 }
-.contrib-stat dd { font-variant-numeric: tabular-nums; margin: 0; font-size: var(--text-xl); font-weight: 700; line-height: 1.1; color: var(--color-accent-text); }
+.contrib-stat dd { font-variant-numeric: tabular-nums; margin: 0; color: var(--color-accent-text); font-family: var(--font-display); font-size: var(--text-xl); font-weight: 700; line-height: 1.1; }
 /* With script on, a figure waits hidden until ContributionGraph starts its
    count; if the script never gets there, it shows itself after 3s. */
 .js .contrib-stat dd:not(.is-live) { opacity: 0; animation: contrib-late 1ms 3s forwards; }
 @keyframes contrib-late { to { opacity: 1; } }
-.contrib-stat dt { font-size: var(--text-xs); color: var(--color-muted); }
+.contrib-stat dt { color: var(--color-muted); font-family: var(--font-mono); font-size: var(--text-meta); font-weight: 400; text-transform: uppercase; letter-spacing: var(--tracking-meta); }
 
 /* A chevron at the foot of the first screen, nudging down. */
 .hero-cue {
@@ -280,9 +280,8 @@
   border: var(--rule-hair) solid color-mix(in oklab, var(--color-accent-text) 45%, transparent);
   background: var(--color-accent-soft);
   color: var(--color-ink);
-  font-size: var(--text-sm);
-  font-weight: 500;
   transition: background-color var(--dur-short) var(--ease-out);
+  font-family: var(--font-mono); font-size: var(--text-meta); font-weight: 400; text-transform: uppercase; letter-spacing: var(--tracking-meta);
 }
 /* The green "available" dot from the old site, with a ring that pulses out. */
 .status-dot {
@@ -327,11 +326,9 @@
 /* The slogan's underline hangs below it, so the name row sits a step further off. */
 .hero-stack .hero-id { justify-content: center; margin-top: var(--space-md); }
 .hero-title {
-  font-size: var(--text-marquee);
   max-width: none;
-  line-height: 0.98;
-  letter-spacing: -0.02em;
   text-wrap: nowrap;
+  font-size: var(--text-marquee); font-weight: var(--hero-weight); line-height: var(--leading-hero); letter-spacing: var(--tracking-hero);
 }
 .hero-aside { display: flex; flex-direction: column; align-items: center; gap: var(--space-xl); }
 .hero-sub { font-size: var(--text-lead); line-height: 1.5; color: var(--color-ink-2); max-width: 52ch; }
@@ -398,15 +395,13 @@
 .featured-foot, .showcase-shot figcaption { box-sizing: border-box; }
 .showcase-cap { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs) var(--space-lg); width: 100%; }
 .showcase-name {
-  font-size: var(--text-title);
-  font-weight: 500;
-  letter-spacing: -0.02em;
   transition: color var(--dur-short) var(--ease-out);
+  font-family: var(--font-display); font-weight: 700; letter-spacing: -0.02em; line-height: var(--leading-display); font-size: var(--text-title);
 }
 .showcase-name:hover { color: var(--color-accent-text); }
-.showcase-domain { color: var(--color-cool); }
-.showcase-cap .showcase-link { margin-left: auto; min-height: 40px; font-weight: 500; }
-.showcase-link .showcase-domain { font-size: var(--text-sm); }
+.showcase-domain { color: var(--color-cool); font-family: var(--font-mono); font-size: var(--text-meta); font-weight: 400; text-transform: uppercase; letter-spacing: var(--tracking-meta); }
+.showcase-cap .showcase-link { margin-left: auto; min-height: 40px;  }
+.showcase-link .showcase-domain {  }
 .showcase-link .ti, .showcase-link svg { flex: none; }
 .showcase-link:hover .showcase-domain { color: var(--color-ink); }
 .cap-enter-active, .cap-leave-active { transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out); }
@@ -545,9 +540,9 @@
 }
 a.now-strip { transition: border-color var(--dur-short) var(--ease-out); }
 a.now-strip:hover { border-color: var(--color-rule-2); }
-.now-label { font-weight: 500; color: var(--color-ink); }
+.now-label { color: var(--color-ink); font-family: var(--font-mono); font-size: var(--text-meta); font-weight: 400; text-transform: uppercase; letter-spacing: var(--tracking-meta); }
 .now-strip strong { font-weight: 500; color: var(--color-ink); }
-.now-strip .ago { color: var(--color-cool); white-space: nowrap; }
+.now-strip .ago { color: var(--color-cool); white-space: nowrap; font-family: var(--font-mono); font-size: var(--text-meta); font-weight: 400; text-transform: uppercase; letter-spacing: var(--tracking-meta); }
 
 /* ---------- The path (CareerTimeline) ----------
    A sibling of the project showcase on the tinted band: the roles on a
@@ -618,16 +613,13 @@ a.now-strip:hover { border-color: var(--color-rule-2); }
   border-radius: var(--radius-chip);
 }
 .career-pick .when {
-  font-size: var(--text-sm);
   color: var(--color-cool);
+  font-family: var(--font-mono); font-size: var(--text-meta); font-weight: 400; text-transform: uppercase; letter-spacing: var(--tracking-meta);
 }
 .career-pick .what {
-  font-size: var(--text-lg);
-  font-weight: 500;
-  letter-spacing: -0.015em;
-  line-height: 1.25;
   color: var(--color-muted);
   transition: color var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+  font-family: var(--font-display); font-weight: 700; letter-spacing: -0.02em; line-height: var(--leading-display); font-size: var(--text-lg);
 }
 .career-pick:hover .what { color: var(--color-ink); }
 .career-row.is-active .what { color: var(--color-ink); transform: translateX(var(--space-2xs)); }
@@ -669,15 +661,12 @@ a.now-strip:hover { border-color: var(--color-rule-2); }
   transition: opacity var(--dur-long) var(--ease-out) var(--dur-micro), transform var(--dur-long) var(--ease-out) var(--dur-micro), visibility 0s;
 }
 .career-when {
-  font-size: var(--text-md);
   color: var(--color-cool);
+  font-family: var(--font-mono); font-size: var(--text-meta); font-weight: 400; text-transform: uppercase; letter-spacing: var(--tracking-meta);
 }
 .career-what {
-  font-size: var(--text-display-s);
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  line-height: 1.05;
   max-width: 18ch;
+  font-family: var(--font-display); font-weight: 700; letter-spacing: -0.02em; line-height: var(--leading-display); font-size: var(--text-display-s);
 }
 .career-sum {
   max-width: 52ch;
@@ -714,12 +703,9 @@ a.now-strip:hover { border-color: var(--color-rule-2); }
   clip-path: inset(0 -100vmax);
 }
 .closing-line {
-  font-size: var(--text-display-s);
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  line-height: 1.08;
   max-width: 24ch;
   text-wrap: balance;
+  font-family: var(--font-display); font-weight: 700; letter-spacing: -0.02em; line-height: var(--leading-display); font-size: var(--text-display-s);
 }
 
 /* ---------- Narrow ---------- */
