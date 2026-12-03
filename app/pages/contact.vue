@@ -28,11 +28,11 @@
         <form v-else class="card contact-form" @submit.prevent="onSubmit">
           <label>
             Your name
-            <input v-model="form.name" type="text" name="name" autocomplete="name" required placeholder="Ada Lovelace">
+            <input v-model="form.name" type="text" name="name" autocomplete="name" required placeholder="John Doe">
           </label>
           <label>
             Email
-            <input v-model="form.email" type="email" name="email" autocomplete="email" required placeholder="ada@example.com">
+            <input v-model="form.email" type="email" name="email" autocomplete="email" required placeholder="john@example.com">
           </label>
           <label>
             What's this about?
