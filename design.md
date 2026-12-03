@@ -21,7 +21,8 @@ The locked system. Every Hallmark run reads this first and pages share it. Chang
   --color-cool / -soft       an instrument: dates, versions, domains, years
   --color-ok / -bad (+ -soft) diffs and status only
   --color-code-*             code blocks and the terminal, dark in both colourways
-  --font-display: "Syne"; --font-body: "DM Sans"; --font-mono: "Space Mono" (all self-hosted)
+  --font-display = --font-body = --font-outlier: "Hack Nerd Font Mono" (self-hosted)
+  --font-prose: "IBM Plex Sans" (self-hosted; reading copy only)
   --radius-card: 10px; --radius-pill: 6px (controls); --radius-chip: 4px; --rule-hair: 1px; no shadows
 }
 ```
@@ -29,14 +30,15 @@ Spacing `--space-3xs`…`--space-4xl` (2 4 8 12 16 24 40 64 96 144), type `--tex
 
 ## Meanings
 - Amber is a person: Lucas, his status, the one primary action. Cool is a record: a date, a year, a version, a domain. Never swap them. The wordmark's `.dev` is not a record: it is grey (`--color-muted`), as on the live site (2026-12-02, by request).
-- What a system wrote (dates, years, versions, domains) is set in the metadata tier (Space Mono) and marked by colour (`--color-cool`) and tabular figures.
+- Since 2026-12-02 the site is mono (Hack Nerd Font Mono) except reading copy, which is IBM Plex Sans. What a system wrote (dates, years, versions, domains) is still marked by colour (`--color-cool`) and tabular figures, not by face.
 
 ## Type
-- Changed 2026-12-02 (evening) at Lucas's request: **three tiers**, replacing Hack Nerd Font Mono everywhere (which had replaced Host Grotesk and Atkinson Hyperlegible Mono that morning). Self-hosted Latin subsets in `public/fonts/` (`syne-700-800`, `dm-sans-400-500`, `dm-sans-italic-400`, `space-mono-400`, `space-mono-700`), `@font-face` in tokens.css, `provider: 'none'` in nuxt.config. Never Inter, Roboto, Space Grotesk, Bricolage Grotesque, or `system-ui` for heads.
-- **Display, Syne.** Hero `h1` and the wordmark: 800, line-height 0.95, tracking -0.035em, `clamp(2.5rem, 6vw, 5rem)` (`--text-marquee` on the home slogan). The header wordmark (the text beside the bulb mark) is all caps, Syne 800, tracking -0.04em. `h2`, `h3` and heading-like titles: 700, line-height 1.05, tracking -0.02em. Sentence case, `text-wrap: balance`, `overflow-wrap: break-word; min-width: 0`.
-- **Body, DM Sans.** 400, 500 for emphasis (`strong`, `b`), `--text-body` 1.0625rem (17px), `--leading-body` 1.65, `p` and `li` held to `--measure` (65ch). Case studies, blog and legal prose use the body tokens. The 400 italic is loaded for `em` in prose.
-- **Metadata, Space Mono.** Nav links, buttons, chips and tech-stack pills, dates and years, index numbers (`01 / 05`), labels, crumbs, captions, form labels: `--text-meta` 0.75rem, uppercase, `--tracking-meta` 0.06em, weight 400 (700 for a bold word inside a pill). `.meta` is the utility; `time` and `.measured` take it too. Email addresses and handles keep their own case. Code blocks use Space Mono at their own size and case. Space Mono never sets a paragraph.
-- No eyebrows, no italic word inside a head, no middle-dot meta strings (one dot in a byline is fine), no arrows glued to link text.
+- Changed 2026-12-02 at Lucas's request: **Hack Nerd Font Mono everywhere** (headings, body, labels, buttons, data), replacing Host Grotesk and Atkinson Hyperlegible Mono. Self-hosted from `public/fonts/hack-nerd-mono-*.woff2` (400, 700, both italics, subset to Latin with no Nerd icon glyphs), `@font-face` in tokens.css, `provider: 'none'` in nuxt.config. Mono is the material now, so the "mono only for what a system wrote" rule no longer separates faces; dates, years and domains still take `--color-cool`.
+- Kept 2026-12-02 (night): the Syne, DM Sans and Space Mono trio (#26) was reverted back to Hack at Lucas's request, after a friend said the site read as AI generated.
+- Changed 2026-12-02 (night) at Lucas's request: **IBM Plex Sans for reading copy** (`--font-prose`): every `p`, list items in written content (`.prose`, `.project-writeup`, `.about-bio`, `.detail-features`), and `blockquote`. Hack stays on headings, the wordmark, nav, buttons, chips, labels, form fields, dates and code. Small grey label-like paragraphs (`.prow-meta`, `.prow-stack`, `.doc-updated`, `.doc-toc-title`, `.uses-meta`, `.contact-sent-h`) opt back into Hack. Self-hosted from `public/fonts/ibm-plex-sans-*.woff2` (400, 400 italic, 500, 600; Latin subset, OFL). The rule is in base.css under `:where()` so `.measured`, `time` and `code` keep the mono.
+- Heads 700 (`--display-weight`), sentence case, tracking -0.02em at most (mono crowds when tightened further), line-height 1.04, `text-wrap: balance`, `overflow-wrap: break-word; min-width: 0`. Display sizes are smaller than Host Grotesk's because mono sets wide (marquee clamp(2.5rem, 5.6vw, 6rem)).
+- Body 17px / 1.55. Labels, captions, table heads, chips: a step smaller, sentence case, untracked.
+- No eyebrows, no tracked capitals, no italic word inside a head, no middle-dot meta strings (one dot in a byline is fine), no arrows glued to link text.
 
 ## Surfaces
 - Hairline panels: 1px `--color-rule`, `--color-paper-2` inside, 10px. Panels that sit together are one surface with 1px seams (`.panels`). One container level; never a bordered box inside a panel.
@@ -64,7 +66,7 @@ Amended 2026-12-02 at Lucas's request ("more lively"): brisk, replacing Console'
 - Featured showcase (`FeaturedShowcase.vue`, 2026-12-02): the panel sits on a 10px amber stamp; hovering or focusing a row crossfades the stage to that project (a screenshot, or its icon large on a washed tile when it has none), swaps the caption, draws an amber rail and opens the row's `tag` as a summary. A project with several screenshots steps through them every 3s (dots, each a button); the stage tilts up to 3deg toward a fine pointer; while nobody hovers or focuses inside and it is on screen, it advances every 6s with a progress line on the active row; up and down arrows move between rows. All of it off under reduced motion. The summary opening animates `grid-template-rows` 0fr to 1fr: the one place layout moves, by Lucas's request for an expanding summary.
 - Career timeline (`CareerTimeline.vue`, 2026-12-02): the showcase's sibling, mirrored, on the plain page below the showcase's band. The roles sit on a spine on the left (the active pin amber), and the active role is set large on the right with its summary from `data/timeline.ts`. It uses the same stamp, float, progress line, 6s auto-advance, hover, focus and arrow keys, shared through `composables/useAutoCycle.ts`. The About link is an outline button in the section's head row.
 - The amber hand-drawn underline under "Type" in the home headline (`ScribbleUnder`, back by request 2026-12-02) draws once, left to right, after its line rises in (a stroke-dashoffset draw, the one non-transform animation besides the showcase summary).
-- "Type" in the slogan is roman like the rest of the heading (2026-12-02, evening: Syne has no italic, and Lucas chose to drop the italic rather than mix faces).
+- "Type" in the slogan is italic (2026-12-02, by Lucas's request; it waives the Hallmark floor rule against one italic word in a roman heading). Hack Nerd Font Mono's own bold italic, self-hosted.
 - Typed slogan (`HeroSlogan.vue`, 2026-12-02, by request): the headline types itself in once on load, 90ms a letter with a half-second pause after "Think first.", behind an amber caret with no width of its own; the underline draws as soon as "Type" is in. Letters only fade in, holding their places. The server sends the whole line (and an aria-label), so it reads without script; with script the letters wait hidden, showing themselves after 3s if the typing never starts. Reduced motion shows it whole at once.
 - The "Looking for work" chip carries the old site's green status dot (`--color-ok`, back by request 2026-12-02) with a ring that pulses out every 2s, off under reduced motion. It is a real status, not decoration.
 - The bulb logo loops as before (gears turn, halo dots pulse), off under reduced motion and `body.no-bulb-anim`.

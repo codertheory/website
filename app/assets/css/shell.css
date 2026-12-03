@@ -73,17 +73,23 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-sm);
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--text-xl);
+  letter-spacing: -0.02em;
+  line-height: 1;
   color: var(--color-ink);
-  font-family: var(--font-display); font-weight: 800; font-size: var(--text-xl); text-transform: uppercase; letter-spacing: var(--tracking-wordmark); line-height: 1;
 }
-.brand b { font-weight: 800; }
+.brand b { font-weight: 500; }
 .brand-mark { display: inline-flex; flex-shrink: 0; }
 .brand-tld {
+  font-family: var(--font-outlier);
+  font-size: var(--text-sm);
+  letter-spacing: 0;
   /* Grey, as on the live site: the wordmark's suffix, not a record. */
   color: var(--color-muted);
   align-self: flex-end;
   padding-bottom: var(--space-2xs);
-  font-family: var(--font-mono); font-size: var(--text-meta); font-weight: 400; text-transform: uppercase; letter-spacing: var(--tracking-meta);
 }
 .nav-actions {
   justify-self: end;
@@ -104,10 +110,11 @@
   align-items: center;
   min-height: 48px;
   padding: 0 var(--space-md);
+  font-size: var(--text-md);
+  font-weight: 500;
   color: var(--color-muted);
   white-space: nowrap;
   transition: color var(--dur-short) var(--ease-out);
-  font-family: var(--font-mono); font-size: var(--text-meta); font-weight: 400; text-transform: uppercase; letter-spacing: var(--tracking-meta);
 }
 .nav-link:hover { color: var(--color-ink); }
 .nav-link:active { color: var(--color-ink-2); }
@@ -159,9 +166,11 @@
 .nav-drawer-link {
   display: flex; align-items: center;
   min-height: 56px;
+  font-size: var(--text-xl);
+  font-weight: 500;
+  letter-spacing: -0.02em;
   border-bottom: var(--rule-hair) solid var(--color-rule);
   color: var(--color-ink);
-  font-family: var(--font-mono); font-size: var(--text-meta); font-weight: 400; text-transform: uppercase; letter-spacing: var(--tracking-meta);
 }
 .nav-drawer-link:hover { color: var(--color-accent-text); }
 .nav-drawer-link.is-active { color: var(--color-accent-text); }
@@ -189,8 +198,8 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-sm) var(--space-xl);
+  font-size: var(--text-sm);
   color: var(--color-muted);
-  font-family: var(--font-mono); font-size: var(--text-meta); font-weight: 400; text-transform: uppercase; letter-spacing: var(--tracking-meta);
 }
 .footer-brand.brand { font-size: var(--text-lg); }
 .footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2xs) var(--space-lg); }
