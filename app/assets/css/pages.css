@@ -94,6 +94,20 @@
   transition: border-color var(--dur-short) var(--ease-out);
 }
 .contact-form textarea { min-height: 160px; resize: vertical; }
+/* The native arrow hugs the right edge; draw our own, inset by the same
+   space as the text, from two gradient halves in the muted ink. */
+.contact-form select {
+  appearance: none;
+  padding-right: calc(var(--space-md) * 2 + 10px);
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--color-muted) 50%),
+    linear-gradient(135deg, var(--color-muted) 50%, transparent 50%);
+  background-position:
+    calc(100% - var(--space-md) - 5px) 50%,
+    calc(100% - var(--space-md)) 50%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+}
 .contact-form ::placeholder { color: var(--color-muted); opacity: 1; }
 .contact-form input:hover,
 .contact-form textarea:hover,
