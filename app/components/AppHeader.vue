@@ -1,13 +1,16 @@
 <template>
-  <header class="nav">
-    <div class="nav-inner">
+  <header ref="header" :class="['nav', { 'is-pill': pill, 'is-open': open }]">
+    <div class="nav-bar">
+      <!-- The pill drawn round the row once the page scrolls: exactly the
+           row's width, so nothing in it moves sideways. -->
+      <span class="nav-pill" aria-hidden="true" />
       <NuxtLink to="/" class="brand">
-        <span class="brand-mark"><BrandLogo :size="36" /></span>
+        <span class="brand-mark"><BrandLogo :size="28" /></span>
         <b>codertheory</b>
-        <span>.dev</span>
+        <span class="brand-tld">.dev</span>
       </NuxtLink>
 
-      <nav class="nav-links">
+      <nav ref="navLinks" :class="['nav-links', { 'has-ink': ink.ready }]" aria-label="Main">
         <NuxtLink
           v-for="n in NAV"
           :key="n.id"
@@ -16,16 +19,20 @@
         >
           {{ n.label }}
         </NuxtLink>
-        <button class="icon-btn" aria-label="Toggle theme" @click="toggle">
-          <SunIcon v-if="theme === 'dark'" />
-          <MoonIcon v-else />
-        </button>
+        <span
+          v-if="ink.ready"
+          class="nav-ink"
+          aria-hidden="true"
+          :style="{ '--ink-x': `${ink.x}px`, '--ink-s': ink.s }"
+        />
       </nav>
 
-      <div class="nav-mobile-actions">
+      <div class="nav-actions">
         <button class="icon-btn" aria-label="Toggle theme" @click="toggle">
-          <SunIcon v-if="theme === 'dark'" />
-          <MoonIcon v-else />
+          <Transition name="icon-swap">
+            <SunIcon v-if="theme === 'dark'" key="sun" />
+            <MoonIcon v-else key="moon" />
+          </Transition>
         </button>
         <button
           ref="menuButton"
@@ -84,15 +91,56 @@
 
     watch(() => route.fullPath, () => { open.value = false })
 
+    // The amber rule under the current page slides between links. It is drawn
+    // 100px wide and scaled, so only transform moves (motion.css .nav-ink).
+    const navLinks = ref<HTMLElement>()
+    const ink = reactive({ ready: false, x: 0, s: 0 })
+    const placeInk = () => {
+        const active = navLinks.value?.querySelector<HTMLElement>('.nav-link.is-active')
+        if (!active || !navLinks.value) { ink.s = 0; return }
+        // Same 16px inset as the static rule in shell.css.
+        const inset = 16
+        ink.x = active.offsetLeft + inset
+        ink.s = Math.max(active.offsetWidth - inset * 2, 0) / 100
+        ink.ready = true
+    }
+    // ---- The pill. At the top the row is clear over the wash; once the page
+    // scrolls a floating pill fades in round it at the same width (shell.css).
+    // Nothing moves or changes size.
+    const pill = ref(false)
+
+    let queued = false
+    const update = () => {
+        queued = false
+        pill.value = window.scrollY > 8
+    }
+    const onScroll = () => {
+        if (queued) return
+        queued = true
+        requestAnimationFrame(update)
+    }
+    const onResize = () => { placeInk() }
+
+    onMounted(() => {
+        nextTick(() => { placeInk(); update() })
+        // Web fonts change the links' widths once they load.
+        document.fonts?.ready.then(() => placeInk())
+        window.addEventListener('resize', onResize, { passive: true })
+        window.addEventListener('scroll', onScroll, { passive: true })
+    })
+    watch(() => route.path, () => nextTick(placeInk))
+
     watch(open, (isOpen) => {
         if (import.meta.client) {
-            document.body.style.overflow = isOpen ? 'hidden' : ''
+            document.documentElement.style.overflow = isOpen ? 'hidden' : ''
         }
     })
 
     onUnmounted(() => {
         if (!import.meta.client) return
-        document.body.style.overflow = ''
+        document.documentElement.style.overflow = ''
         window.removeEventListener('keydown', onKeydown)
+        window.removeEventListener('resize', onResize)
+        window.removeEventListener('scroll', onScroll)
     })
 </script>

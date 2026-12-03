@@ -1,13 +1,16 @@
 <template>
   <div v-if="post" class="page">
-    <section class="wrap-narrow post-hero">
-      <div class="crumb">
+    <section class="wrap-narrow page-head post-hero">
+      <div class="post-crumb">
         <NuxtLink to="/blog">Blog</NuxtLink>
-        <span>/</span>
         <span>{{ post.cat }}</span>
       </div>
       <h1>{{ post.title }}</h1>
-      <div class="meta">{{ formatDate(post.date) }} · {{ post.cat }} · {{ readingTime(post) }} min read</div>
+      <div class="post-meta">
+        <time :datetime="post.date">{{ formatDate(post.date) }}</time>
+        <span>{{ post.cat }}</span>
+        <span>{{ readingTime(post) }} min read</span>
+      </div>
     </section>
 
     <article class="prose wrap-narrow">

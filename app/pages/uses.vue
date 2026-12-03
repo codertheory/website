@@ -1,12 +1,11 @@
 <template>
   <div v-if="doc" class="page">
     <section class="wrap-narrow page-head">
-      <span class="eyebrow">Uses</span>
-      <h1 class="h-section">
+      <h1>
         The tools I actually reach for.
       </h1>
-      <p class="uses-lede">{{ doc.lede }}</p>
-      <p class="uses-meta">updated {{ formatDate(doc.updatedAt) }}</p>
+      <p class="page-lede">{{ doc.lede }}</p>
+      <p class="uses-meta">updated <span class="measured">{{ formatDate(doc.updatedAt) }}</span></p>
     </section>
 
     <article class="prose uses-body">

@@ -8,7 +8,7 @@
       <nav class="footer-links" aria-label="More pages">
         <template v-for="l in links" :key="l.label">
           <NuxtLink v-if="'to' in l" :to="l.to">{{ l.label }}</NuxtLink>
-          <a v-else :href="l.href"><TechIcon :icon="l.icon" />{{ l.label }}</a>
+          <a v-else :href="l.href" target="_blank" rel="noopener"><TechIcon :icon="l.icon" />{{ l.label }}</a>
         </template>
       </nav>
       <span class="footer-copy">© 2026</span>

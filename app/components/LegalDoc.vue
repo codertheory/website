@@ -1,15 +1,14 @@
 <template>
   <div v-if="doc" class="page">
-    <section class="wrap doc-hero">
-      <span class="eyebrow">{{ doc.eyebrow }}</span>
+    <section class="wrap page-head">
       <h1>{{ doc.title }}</h1>
-      <span class="when">last updated · {{ formattedUpdated }}</span>
+      <p class="doc-updated">last updated <span class="measured">{{ formattedUpdated }}</span></p>
     </section>
 
-    <section class="wrap section doc-body">
+    <section class="wrap doc-body">
       <div class="doc-grid">
         <aside class="doc-toc">
-          <h6>On this page</h6>
+          <p class="doc-toc-title">On this page</p>
           <a
             v-for="link in tocLinks"
             :key="link.id"
@@ -61,6 +60,6 @@
         title: doc.value?.title,
         description: doc.value?.lede,
         modifiedTime: doc.value?.updatedAt,
-        noindex: false
+        noindex: true
     }))
 </script>

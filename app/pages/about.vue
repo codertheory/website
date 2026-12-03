@@ -1,13 +1,12 @@
 <template>
   <div v-if="doc" class="page">
-    <section class="wrap about-hero">
-      <span class="eyebrow">{{ doc.eyebrow }}</span>
-      <h1 class="h-section">
+    <section class="wrap page-head">
+      <h1 class="about-title">
         {{ doc.headlineBefore }}{{ doc.headlineName }}{{ doc.headlineAfter }}
       </h1>
     </section>
 
-    <section class="wrap section about-body">
+    <section class="wrap about-body">
       <div class="about-grid">
         <div class="about-portrait">
           <NuxtImg

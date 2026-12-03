@@ -1,11 +1,10 @@
 <template>
   <div class="page">
     <section class="wrap-narrow page-head">
-      <span class="eyebrow">Now</span>
-      <h1 class="h-section">
+      <h1>
         What I'm working on at the moment.
       </h1>
-      <p class="now-lede">
+      <p class="page-lede">
         A <a href="https://nownownow.com/about" target="_blank" rel="noopener">now page</a>:
         not a changelog, not a CV. Just whatever has my attention right now.
       </p>
@@ -13,11 +12,10 @@
 
     <section v-if="now" class="wrap-narrow now-body">
       <div class="now-strip">
-        <span class="now-dot" aria-hidden="true" />
         <div>
-          <div class="label">Now</div>
+          <div class="now-label">Now</div>
           <div class="what">
-            <em>{{ now.focus }}</em> {{ now.what }}
+            <strong>{{ now.focus }}</strong> {{ now.what }}
           </div>
         </div>
         <span class="ago">updated {{ formatDate(now.updatedAt) }}</span>

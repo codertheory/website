@@ -1,95 +1,103 @@
+/* Hallmark · shape: Marquee Hero (/) · genre: modern-minimal · theme: Console (by request, from deal personal-brand-small-software-4df8·8dbdf85f·2026-12-02·r0) · redesign: full · draw: 9571db
+ * hero: Banner (/) · nav: masthead · footer: one row (brand, links, ©) · imagery: the product (the one real Shiritori capture, the app icons) · signature: the path so far as an audit trail, the apps as panels cut from one surface · console: paper (light), graphite (dark)
+ * axes: dark/grotesk-sans/chromatic-amber · posture: restrained · contrast: pass · fold: pass · job: hire · v2.0.0 */
+/* Hallmark · waive 29 · one single-hue amber wash behind the home hero only, no blobs, static · Lucas asked for warmth and life in the plain hero background */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R5 V4 · weakest: S and P, a console could be any dev tool; every panel holds one of the five real apps, and the trail is his real dated roles */
+
 /* ============================================================
-   Codertheory — design tokens
+   codertheory: tokens. The one place a colour or a face is named.
+   Light is Console's `paper` colourway, dark is `graphite`.
+   Amber is a person (Lucas, his status, the one primary action);
+   cool is an instrument (a date, a version, a domain).
+   The amber is the bulb logo's yellow.
    ============================================================ */
+/* Hack Nerd Font Mono, MIT (Source Foundry) and Bitstream Vera licences. */
+@font-face { font-family: "Hack Nerd Font Mono"; src: url("/fonts/hack-nerd-mono-regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Hack Nerd Font Mono"; src: url("/fonts/hack-nerd-mono-bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Hack Nerd Font Mono"; src: url("/fonts/hack-nerd-mono-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Hack Nerd Font Mono"; src: url("/fonts/hack-nerd-mono-bolditalic.woff2") format("woff2"); font-weight: 700; font-style: italic; font-display: swap; }
+
 :root {
-  /* Brand */
-  --bulb: #F4C669;            /* the warm logo yellow */
-  --bulb-deep: #E8A93D;
-  --bulb-soft: #FBE7B7;
-  /* Amber is the brand colour but fails contrast as text: #E8A93D on paper is
-     1.93:1. --bulb/--bulb-deep stay for fills, borders and the stamp shadows;
-     anything that is actually read uses --bulb-text, which flips per theme. */
-  --bulb-text: #8F6109;
-  --bulb-glow: rgba(244, 198, 105, 0.32);
-  /* The stamp under a primary button or the showcase shot. Amber in light mode,
-     a darker amber in dark mode so it still reads under a --bulb fill. */
-  --stamp:     var(--bulb-deep);
-  /* Text set on a --bulb-soft fill (chips, pills). */
-  --bulb-ink:  #6B4F18;
+  color-scheme: light;
 
-  /* Light theme (default) */
-  --bg:        #FBF7EE;       /* warm paper */
-  --bg-elev:   #FFFCF4;
-  --bg-sunk:   #F2EBD9;
-  --ink:       #1F1B16;       /* warm black */
-  --ink-soft:  #4A4338;
-  --ink-mute:  #6F6555;   /* was #8A7F6E, 3.3:1 in the footer */
-  --rule:      #E8DEC5;
-  --rule-soft: #EFE7D2;
-  --accent:    var(--bulb-deep);
-  --accent-on: #1F1B16;
-  --code-bg:   #F4ECD7;
-  /* Fenced code blocks are a dark "terminal" panel in both themes. They used
-     to take `background: var(--ink)` with a hardcoded cream `color`, so in
-     dark mode --ink flipped to that same cream and the text became invisible
-     against its own background. These do not flip. */
-  --code-block-bg:    #1F1B16;
-  --code-block-ink:   #F4ECD7;
-  --code-block-rule:  #1F1B16;
-  --code-block-label: #9A8F78;
-  --highlight: #FFE9A8;
+  /* Scale (Hallmark scaffold). */
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
+  --text-display-s: clamp(1.75rem, 3vw + 0.5rem, 3rem); --text-display: clamp(2.25rem, 3.6vw + 1rem, 4.25rem);
+  --text-marquee: clamp(2.5rem, 5.6vw, 6rem);
+  --text-section: clamp(1.75rem, 1.8vw + 1rem, 2.75rem); --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem); --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  --move-s: 8px; --move-m: 16px; --stagger: 70ms;  /* brisk: small moves, short staggers */
+  --container: 1360px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
+  --measure: 65ch; --measure-narrow: 760px;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
 
-  /* Status dots */
-  --ok:       #2EAE6B;
-  --wip:      #E8A93D;
-  --archived: #8A7F6E;
+  /* paper colourway */
+  --color-paper: oklch(98% 0.006 85); --color-paper-2: oklch(95.5% 0.008 85); --color-paper-3: oklch(93% 0.01 85);
+  --color-ink: oklch(19% 0.01 60); --color-ink-2: oklch(32% 0.012 60); --color-muted: oklch(45% 0.012 60);
+  --color-rule: oklch(88% 0.01 80); --color-rule-2: oklch(72% 0.012 70);
 
-  /* Type. Recursive covers prose and code: the sans is its default (Linear,
-     MONO 0); --f-mono is the same family with the MONO axis at 1, so every
-     rule that sets --f-mono also sets `font-variation-settings: var(--fv-mono)`.
-     Fraunces stays the display face. */
-  --f-display: "Fraunces", "Iowan Old Style", "Times New Roman", serif;
-  --f-sans:    "Recursive", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
-  --f-mono:    "Recursive", ui-monospace, SFMono-Regular, Menlo, monospace;
-  --fv-mono:   "MONO" 1;
+  --color-accent: oklch(82% 0.15 80);        /* the bulb amber, as a fill */
+  --color-accent-ink: oklch(18% 0.04 75);     /* type on an amber fill */
+  --color-accent-text: oklch(50% 0.12 70);    /* amber that is read */
+  --color-accent-soft: oklch(94% 0.05 85);
+  --color-focus: oklch(50% 0.14 70);
+  --color-cool: oklch(50% 0.14 250); --color-cool-soft: oklch(94% 0.03 245);
+  --color-ok: oklch(46% 0.12 150); --color-ok-soft: oklch(94% 0.04 150);
+  --color-bad: oklch(50% 0.17 25); --color-bad-soft: oklch(94% 0.03 25);
+  --color-mark: var(--color-accent-text);     /* the logo on paper */
+  --color-stamp: oklch(78% 0.14 75);         /* the old site's stamp under the primary button (#E8A93D) */
+  --color-wash: oklch(86% 0.12 82 / 0.55);   /* the morning light behind the home hero */
+  /* The home hero's gradient: top left, middle, the foot, and two glows. */
+  --color-hero-top: oklch(88% 0.1 78);
+  --color-hero-mid: oklch(94% 0.045 80);
+  --color-hero-end: oklch(95% 0.03 70);
+  --color-hero-glow: oklch(97% 0.04 90 / 0.9);
+  --color-hero-glow-2: oklch(88% 0.09 60 / 0.55);
+  --color-tile: oklch(97.5% 0.012 85);        /* the light tile behind a transparent app logo, both colourways */
 
-  /* Spacing: one 8px-based scale. Sections sit --s-8 apart (--s-7 on phones). */
-  --s-1: 4px;
-  --s-2: 8px;
-  --s-3: 12px;
-  --s-4: 16px;
-  --s-5: 24px;
-  --s-6: 40px;
-  --s-7: 64px;
-  --s-8: 104px;
+  /* Code and the terminal: the deepest step, dark in both colourways. */
+  --color-code-bg: oklch(17% 0.008 250); --color-code-ink: oklch(92% 0.006 250);
+  --color-code-muted: oklch(68% 0.01 250); --color-code-accent: oklch(82% 0.15 80);
+  --color-code-cool: oklch(77% 0.12 245); --color-code-rule: oklch(31% 0.01 250);
+  --color-code-inline: var(--color-paper-3);
 
-  /* Shape: tag, control, card, panel. Buttons, inputs, filters and nav links
-     share the control radius. An inner radius is the outer one minus the
-     padding between them, never below --r-sm. */
-  --r-sm: 4px;
-  --r-md: 8px;
-  --r-lg: 12px;
-  --r-xl: 16px;
+  /* Hack Nerd Font Mono everywhere (2026-12-02, by request), self-hosted
+     from public/fonts (subset to Latin, so no Nerd icon glyphs). */
+  --font-display: "Hack Nerd Font Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-body: var(--font-display);
+  --font-outlier: var(--font-display);
 
-  /* Motion */
-  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --radius-card: 10px; --radius-pill: 6px; --radius-btn: 8px; --radius-chip: 4px; --rule-hair: 1px;
+  --shadow-float: 0 -2px 14px oklch(30% 0.04 70 / 0.10), 0 24px 48px -16px oklch(25% 0.04 70 / 0.35);  /* lifts the terminal off the page on every side */
+  --stamp-rest: 0 6px 0 var(--color-stamp); --stamp-lift: 0 8px 0 var(--color-stamp); --stamp-press: 0 2px 0 var(--color-stamp);
+  --shadow-card: none;
+  --tracking-display: -0.02em; --display-weight: 700;
 }
 
+/* graphite colourway */
 [data-theme="dark"] {
-  --bg:        #14110C;       /* warm coal */
-  --bg-elev:   #1B1812;
-  --bg-sunk:   #0D0B08;
-  --ink:       #F4ECD7;
-  --ink-soft:  #C7BCA1;
-  --ink-mute:  #9A8F78;   /* was #807762, 4.43:1 on the dark background */
-  --rule:      #2A241A;
-  --rule-soft: #1F1A12;
-  --bulb-text: #F4C669;
-  --accent:    var(--bulb);
-  --accent-on: #14110C;
-  --code-bg:   #1F1A12;
-  --code-block-bg:   #241F18;
-  --code-block-rule: #453D31;
-  --highlight: #3A2E14;
-  --stamp:     #B6841E;
+  color-scheme: dark;
+  --color-paper: oklch(17% 0.008 250); --color-paper-2: oklch(21% 0.009 250); --color-paper-3: oklch(13.5% 0.007 250);
+  --color-ink: oklch(95% 0.005 250); --color-ink-2: oklch(83% 0.008 250); --color-muted: oklch(71% 0.01 250);
+  --color-rule: oklch(31% 0.01 250); --color-rule-2: oklch(42% 0.012 250);
+  --color-accent: oklch(82% 0.15 80); --color-accent-ink: oklch(18% 0.04 75);
+  --color-accent-text: oklch(82% 0.15 80); --color-accent-soft: oklch(29% 0.05 80);
+  --color-focus: oklch(82% 0.15 80);
+  --color-cool: oklch(77% 0.12 245); --color-cool-soft: oklch(29% 0.05 245);
+  --color-ok: oklch(76% 0.15 150); --color-ok-soft: oklch(24.5% 0.03 150);
+  --color-bad: oklch(70% 0.17 25); --color-bad-soft: oklch(24.5% 0.035 25);
+  --color-mark: var(--color-accent);
+  --color-stamp: oklch(64% 0.12 75);         /* a darker amber so it reads under an amber fill (#B6841E) */
+  --shadow-float: 0 -2px 18px oklch(0% 0 0 / 0.35), 0 24px 56px -12px oklch(0% 0 0 / 0.6);
+  --color-wash: oklch(82% 0.15 80 / 0.13);
+  --color-hero-top: oklch(30% 0.06 60);
+  --color-hero-mid: oklch(21% 0.025 55);
+  --color-hero-end: oklch(18% 0.012 250);
+  --color-hero-glow: oklch(40% 0.08 75 / 0.45);
+  --color-hero-glow-2: oklch(34% 0.07 45 / 0.4);
+  --color-hero-star: oklch(95% 0.04 85 / 0.8);
+  --color-code-bg: oklch(13.5% 0.007 250);
+  --color-code-inline: oklch(25% 0.01 250);
 }

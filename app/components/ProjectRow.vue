@@ -12,11 +12,10 @@
         </component>
         <span v-if="(project.status !== 'active' && project.statusLabel) || (showYear && year)" class="prow-aside">
           <!-- "Active" is the normal case, so only the exceptions are labelled. -->
-          <span v-if="project.status !== 'active' && project.statusLabel" class="prow-status">
-            <span :class="['dot', `dot--${project.status}`]" aria-hidden="true" />
+          <span v-if="project.status !== 'active' && project.statusLabel" :class="['prow-status', 'chip', 'chip--sm', { 'chip--cool': project.status === 'archived' }]">
             {{ project.statusLabel }}
           </span>
-          <span v-if="showYear && year" class="prow-year">{{ year }}</span>
+          <time v-if="showYear && year" class="prow-year" :datetime="year">{{ year }}</time>
         </span>
       </div>
       <p v-if="!compact" class="prow-tag">{{ project.tag }}</p>
@@ -24,7 +23,7 @@
         <span class="icon-list">
           <span v-for="pl in (project.platforms || [])" :key="pl" class="icon-item"><TechIcon :name="pl" />{{ pl }}</span>
         </span>
-        <a v-if="external" class="prow-ext" :href="external.href">
+        <a v-if="external" class="prow-ext" :href="external.href" target="_blank" rel="noopener">
           <TechIcon :icon="linkIcon(external)" /> {{ external.label }} <ExternalIcon />
         </a>
       </p>

@@ -1,4 +1,4 @@
-// Shared by the About page (in full) and the homepage (dates and roles only).
+// Shared by the About page and the homepage timeline (CareerTimeline), both in full.
 export const timeline = [
     { when: '2025-2026', what: 'Full-stack at TripNinja', where: 'Built an auth microservice, then scaffolded and spun up the API Gateway our API sits behind, routing 10k+ daily requests to the Django core. Also untangled Celery and ECS auto-scaling under peak load.' },
     { when: '2023-2025', what: 'Full-stack at ChartD', where: 'Founding engineer. Built an AI chat app that plugged into companies\' own data, learned to train/deploy models on SageMaker, then we pivoted into an SDLC product. Owned all the AWS as one of two engineers.' },

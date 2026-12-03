@@ -1,198 +1,96 @@
 <template>
-  <div class="page">
-    <!-- Hero -->
-    <section class="hero">
-      <div class="wrap">
-        <div class="hero-grid">
-          <div class="hero-copy">
-            <div class="hero-id">
-              <span class="hero-who">
-                <NuxtImg class="hero-memoji" src="/portrait.jpg" alt="" width="40" height="40" sizes="80px" />
-                <span class="hero-name">Lucas</span>
-              </span>
-              <NuxtLink class="hero-status" to="/contact?topic=role">
-                <span class="dot dot--active" aria-hidden="true" />
-                Looking for work
-              </NuxtLink>
-              <a class="hero-github" href="https://github.com/codertheory/"><TechIcon :icon="UI_ICONS.github" /> GitHub</a>
-            </div>
-            <h1 class="hero-title">
-              Think first. <br>
-              <span class="scribble">Type<ScribbleUnder /></span> second.
-            </h1>
-            <p class="hero-sub">
-              I'm a self-taught full-stack developer in Edmonton. Over 7 years of Python on the back and Vue or React on the front, and lately a lot of Kotlin and Swift for my own apps.
-            </p>
-            <div class="hero-ctas">
-              <NuxtLink class="btn btn--primary" to="/projects">
-                See what I've built <ArrowRight />
-              </NuxtLink>
-            </div>
-          </div>
-
-          <div v-if="featured.length" class="hero-work">
-            <!-- The one project with a live URL and real screenshots, shown as itself and named. -->
-            <figure v-if="showcase" class="showcase-shot">
-              <NuxtImg
-                :src="showcase.heroSrc"
-                :alt="showcase.shot.alt || `${showcase.project.title} screenshot`"
-                width="1440"
-                height="900"
-                sizes="100vw md:540px"
-                loading="eager"
-              />
-              <figcaption>
-                <NuxtLink class="showcase-name" :to="showcase.href">{{ showcase.project.title }}</NuxtLink>
-                <span v-if="showcase.live" class="showcase-domain">{{ showcase.domain }}</span>
-                <a v-if="showcase.live" class="prow-ext" :href="showcase.live.href">
-                  <TechIcon :icon="UI_ICONS.play" /> {{ showcase.live.label }} <ExternalIcon />
-                </a>
-              </figcaption>
-            </figure>
-            <ul class="prow-list" aria-label="Featured projects">
-              <li v-for="p in featured" :key="p.path">
-                <ProjectRow :project="p" compact show-year />
-              </li>
-            </ul>
-            <NuxtLink class="arrow-link featured-all" to="/projects">
-              All {{ (projects || []).length }} projects <ArrowRight />
-            </NuxtLink>
-          </div>
+  <div class="page home">
+    <!-- Hero: the whole first screen. The line, who he is, the door to the work. -->
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <span class="hero-stars" aria-hidden="true"><span /></span>
+      <!-- One column, top to bottom: the line, who he is, what he does, the door. -->
+      <div class="hero-stack">
+        <HeroSlogan />
+        <div class="hero-id">
+          <span class="hero-who">
+            <NuxtImg class="hero-memoji" src="/portrait.jpg" alt="" width="40" height="40" sizes="80px" />
+            <span class="hero-name">Lucas</span>
+          </span>
+          <NuxtLink class="hero-status" to="/contact?topic=role">
+            <span class="status-dot" aria-hidden="true" />
+            Looking for work
+          </NuxtLink>
+          <a class="hero-github" href="https://github.com/codertheory/" target="_blank" rel="noopener"><TechIcon :icon="UI_ICONS.github" /> GitHub</a>
+        </div>
+        <div class="hero-graph">
+          <ContributionGraph />
+        </div>
+        <div class="hero-aside">
+          <p class="hero-sub">
+            I'm a self-taught full-stack developer in Edmonton. Over 7 years of Python on the back and Vue or React on the front, and lately a lot of Kotlin and Swift for my own apps.
+          </p>
+          <NuxtLink class="btn btn--primary" to="/projects">See what I've built</NuxtLink>
         </div>
       </div>
+      <!-- The cue down to the next section. -->
+      <a v-if="featured.length" class="hero-cue" href="#featured" aria-label="Featured projects">
+        <ArrowRight :size="22" />
+      </a>
     </section>
 
-    <!-- Now strip -->
-    <section v-if="now && nowIsFresh" class="wrap now-wrap">
-      <a v-if="now.href" :href="now.href" class="now-strip">
-        <span class="now-dot" aria-hidden="true" />
-        <div>
-          <div class="label">Now</div>
-          <div class="what">
-            <em>{{ now.focus }}</em> {{ now.what }}
-          </div>
-        </div>
-        <ClientOnly>
-          <span class="ago">updated {{ relativeTime(now.updatedAt) }}</span>
-          <template #fallback>
-            <span class="ago">updated {{ now.updatedAt }}</span>
-          </template>
-        </ClientOnly>
-      </a>
-      <div v-else class="now-strip">
-        <span class="now-dot" aria-hidden="true" />
-        <div>
-          <div class="label">Now</div>
-          <div class="what">
-            <em>{{ now.focus }}</em> {{ now.what }}
-          </div>
-        </div>
-        <ClientOnly>
-          <span class="ago">updated {{ relativeTime(now.updatedAt) }}</span>
-          <template #fallback>
-            <span class="ago">updated {{ now.updatedAt }}</span>
-          </template>
-        </ClientOnly>
+    <!-- The featured apps on their own band, below the first screen. A plain
+         wrapper takes the scroll reveal (the panel's classes are reactive). -->
+    <section v-if="featured.length" id="featured" class="featured wrap" aria-labelledby="featured-title">
+      <h2 id="featured-title" class="path-h featured-head">Things I've built</h2>
+      <div class="featured-body">
+        <FeaturedShowcase
+          :projects="featured"
+          :total="(projects || []).length"
+          start="shiritori"
+          :hero-stills="{ shiritori: '/shots/shiritori-lobby-hero.webp' }"
+        />
+      </div>
+      <!-- Now strip -->
+      <div v-if="now && nowIsFresh" class="now-wrap">
+        <component :is="now.href ? 'a' : 'div'" :href="now.href || undefined" class="now-strip">
+          <span class="now-label">Now</span>
+          <span class="what">
+            <strong>{{ now.focus }}</strong> {{ now.what }}
+          </span>
+          <ClientOnly>
+            <span class="ago measured">updated {{ relativeTime(now.updatedAt) }}</span>
+            <template #fallback>
+              <span class="ago measured">updated {{ now.updatedAt }}</span>
+            </template>
+          </ClientOnly>
+        </component>
       </div>
     </section>
 
     <!-- Dates and roles only; the About page has the detail. Words are from there. -->
-    <section class="wrap path">
-      <div>
-        <h2 class="path-h">The path so far</h2>
-        <NuxtLink class="arrow-link" to="/about">
-          About <ArrowRight />
-        </NuxtLink>
-      </div>
-      <ol class="path-list">
-        <li v-for="t in timeline" :key="t.when">
-          <span class="when">{{ t.when }}</span>
-          <span class="what">{{ t.what }}</span>
-        </li>
-      </ol>
-    </section>
-
-    <section class="wrap path more">
-      <h2 class="path-h">What I've been making and thinking about</h2>
-
-      <HomeFeedEmpty v-if="feedItems.length === 0" />
-      <ul v-else class="prow-list">
-        <li v-for="item in feedItems" :key="item.href">
-          <ProjectRow v-if="item.project" :project="item.project" heading="h3" show-year />
-          <article v-else class="prow prow--post">
-            <div class="prow-body">
-              <div class="prow-head">
-                <h3 class="prow-title">
-                  <NuxtLink class="prow-link" :to="item.href">{{ item.title }}</NuxtLink>
-                </h3>
-                <span class="prow-status">{{ item.meta }}</span>
-              </div>
-              <p class="prow-tag">{{ item.sub }}</p>
-            </div>
-            <span class="prow-arrow" aria-hidden="true"><ArrowRight /></span>
-          </article>
-        </li>
-      </ul>
-    </section>
+    <CareerTimeline />
 
     <section class="wrap closing">
       <p class="closing-line">Got a role, or a question about one of these? Send me a note.</p>
-      <NuxtLink class="btn btn--primary" to="/contact">
-        Get in touch <ArrowRight />
-      </NuxtLink>
+      <NuxtLink class="btn btn--primary" to="/contact">Get in touch</NuxtLink>
     </section>
   </div>
 </template>
 
 <script setup lang="ts">
-    import { timeline } from '~/data/timeline'
     import { UI_ICONS } from '~/data/icons'
-
-    const formatDate = (s: string) => {
-        const d = new Date(s)
-        return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
-    }
 
     const slugFromPath = (path: string | undefined) => (path || '').split('/').filter(Boolean).pop() || ''
 
     const { data: projects } = await useAsyncData('home-projects', () =>
         queryCollection('projects').order('date', 'DESC').all()
     )
-    const { data: posts } = await useAsyncData('home-posts', () =>
-        queryCollection('news').order('date', 'DESC').all()
-    )
     const { data: now } = await useAsyncData('home-now', () =>
         queryCollection('now').first()
     )
 
-    // Shown beside the hero, in this order. They are left out of the feed below
-    // so the same three projects are not listed twice on one page.
-    const FEATURED = ['mangasteen', 'shiritori', 'cresthold']
+    // Shown in the showcase under the hero, in this order.
+    const FEATURED = ['mangasteen', 'shiritori', 'cresthold', 'rolesmith']
     const featured = computed(() =>
         FEATURED
             .map(slug => (projects.value || []).find(p => slugFromPath(p.path) === slug))
             .filter((p): p is NonNullable<typeof p> => !!p)
     )
-
-    // The project shown large under the hero. Only one has both a live URL and
-    // real screenshots, and nothing stands in for a screenshot that is missing.
-    const SHOWCASE = 'shiritori'
-    const showcase = computed(() => {
-        const project = (projects.value || []).find(p => slugFromPath(p.path) === SHOWCASE)
-        const shot = project?.screenshots?.[0]
-        if (!project || !shot) return null
-        const live = (project.links || []).find(l => l.kind === 'site') || null
-        return {
-            project,
-            shot,
-            // The same capture with its empty left margin and footer trimmed, so the
-            // interface reads a little larger at hero size.
-            heroSrc: '/shots/shiritori-lobby-hero.webp',
-            live,
-            domain: live ? live.href.replace(/^https?:\/\//, '').replace(/\/$/, '') : '',
-            href: `/projects/${SHOWCASE}`
-        }
-    })
 
     // A "now" that is months old says the opposite of what it is for, so the
     // strip steps aside until content/now.md is updated.
@@ -216,34 +114,37 @@
         return `${Math.round(diffSec / (365 * day))}y ago`
     }
 
-    // Everything not already beside the hero, newest first: the remaining
-    // projects, plus posts once there are any.
-    const feedItems = computed(() => {
-        const projectItems = (projects.value || [])
-            .filter(p => !FEATURED.includes(slugFromPath(p.path)))
-            .map(p => ({
-                project: p,
-                title: p.title,
-                sub: p.tag,
-                meta: '',
-                date: p.date,
-                href: `/projects/${slugFromPath(p.path)}`
-            }))
-        const postItems = (posts.value || []).map(p => ({
-            project: null,
-            title: p.title,
-            sub: p.excerpt,
-            meta: `${p.cat} · ${formatDate(p.date)}`,
-            date: p.date,
-            href: `/blog/${slugFromPath(p.path)}`
-        }))
-        return [...projectItems, ...postItems]
-            .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
-            .slice(0, 6)
-    })
-
     useSiteSeo({
         description: "Lucas builds small software, mentors newer engineers, and writes about the why behind the code. Projects, posts, and the workshop in one place."
+    })
+
+    // Who the site belongs to, for search results: the person and the site.
+    const homeConfig = useRuntimeConfig().public
+    const homeUrl = (homeConfig.siteUrl as string).replace(/\/$/, '')
+    useHead({
+        script: [{
+            type: 'application/ld+json',
+            innerHTML: JSON.stringify({
+                '@context': 'https://schema.org',
+                '@graph': [
+                    {
+                        '@type': 'Person',
+                        '@id': `${homeUrl}/#person`,
+                        name: homeConfig.siteAuthor,
+                        url: `${homeUrl}/`,
+                        image: `${homeUrl}/portrait.jpg`,
+                        sameAs: [`https://github.com/${homeConfig.githubLogin}`]
+                    },
+                    {
+                        '@type': 'WebSite',
+                        '@id': `${homeUrl}/#website`,
+                        name: homeConfig.siteName,
+                        url: `${homeUrl}/`,
+                        author: {'@id': `${homeUrl}/#person`}
+                    }
+                ]
+            })
+        }]
     })
 
 </script>

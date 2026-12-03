@@ -189,6 +189,13 @@ export default defineNuxtConfig({
     content: {
         build: {
             markdown: {
+                // Links to other sites in markdown open in a new tab, like the
+                // ones in components (2026-12-02).
+                rehypePlugins: {
+                    'rehype-external-links': {
+                        options: {target: '_blank', rel: ['nofollow', 'noopener']}
+                    }
+                },
                 highlight: {
                     // A VS Code style theme (`tokenColors`); Shiki accepts it but its
                     // raw type only declares the older `settings` spelling.
@@ -208,7 +215,8 @@ export default defineNuxtConfig({
         '~/assets/css/projects.css',
         '~/assets/css/blog.css',
         '~/assets/css/pages.css',
-        '~/assets/css/empty-states.css'
+        '~/assets/css/empty-states.css',
+        '~/assets/css/motion.css'
     ],
 
     fonts: {
@@ -219,15 +227,9 @@ export default defineNuxtConfig({
         // Iowan Old Style / Times New Roman for every visitor.
         experimental: {processCSSVariables: true},
         families: [
-            {name: 'Fraunces', provider: 'google', weights: [400, 500, 600, 700]},
-            // Recursive is the body face and, with its MONO axis at 1 (--fv-mono in
-            // tokens.css), the monospace too. CASL stays at 0 (Linear).
-            {
-                name: 'Recursive',
-                provider: 'google',
-                weights: ['300 800'],
-                providerOptions: {google: {experimental: {variableAxis: {MONO: [['0', '1']], CASL: ['0']}}}}
-            }
+            // Hack Nerd Font Mono for everything, self-hosted: its @font-face
+            // rules are in tokens.css, so @nuxt/fonts must not fetch it.
+            {name: 'Hack Nerd Font Mono', provider: 'none'}
         ]
     },
 
@@ -241,10 +243,14 @@ export default defineNuxtConfig({
                 {rel: 'icon', type: 'image/png', sizes: '16x16', href: '/icon-16.png'},
                 {rel: 'apple-touch-icon', href: '/apple-touch-icon.png'},
                 {rel: 'manifest', href: '/site.webmanifest'},
+                // The two faces every page sets text in, fetched with the HTML
+                // rather than after the CSS, so the mono swap lands sooner.
+                {rel: 'preload', as: 'font', type: 'font/woff2', href: '/fonts/hack-nerd-mono-regular.woff2', crossorigin: ''},
+                {rel: 'preload', as: 'font', type: 'font/woff2', href: '/fonts/hack-nerd-mono-bold.woff2', crossorigin: ''},
             ],
             meta: [
                 {name: 'theme-color', content: '#F4C669', media: '(prefers-color-scheme: light)'},
-                {name: 'theme-color', content: '#1F1B16', media: '(prefers-color-scheme: dark)'},
+                {name: 'theme-color', content: '#1A1C20', media: '(prefers-color-scheme: dark)'},
                 // Browsers take the first theme-color whose media matches, so the
                 // two above still drive the address bar. Discord ignores media
                 // entirely and takes the last one in the document, and was

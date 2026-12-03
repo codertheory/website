@@ -1,7 +1,6 @@
 <template>
   <div class="page">
     <section class="wrap page-head">
-      <span class="eyebrow">Writing</span>
       <h1 class="h-section">
         Notes from the workbench, on teaching, shipping, and the why behind the keystrokes.
       </h1>
@@ -41,10 +40,13 @@
                 <h2 class="prow-title">
                   <NuxtLink class="prow-link" :to="`/blog/${slugFromPath(post.path)}`">{{ post.title }}</NuxtLink>
                 </h2>
-                <span class="prow-status">{{ formatDate(post.date) }}</span>
+                <time class="prow-status post-date" :datetime="post.date">{{ formatDate(post.date) }}</time>
               </div>
               <p class="prow-tag">{{ post.excerpt }}</p>
-              <p class="prow-meta">{{ post.cat }} · {{ readingTime(post) }} min read</p>
+              <p class="prow-meta">
+                <span>{{ post.cat }}</span>
+                <span>{{ readingTime(post) }} min read</span>
+              </p>
             </div>
             <NuxtImg
               v-if="hasImage(post.image)"
