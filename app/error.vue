@@ -1,10 +1,10 @@
 <template>
   <NuxtLayout>
-    <div class="page wrap notfound">
+    <div class="page wrap err-page">
       <TerminalPanel label="~ /codertheory" :lines="lines" />
-      <div class="crumb-eyebrow">{{ error.statusCode || 404 }} / not found</div>
+      <div class="err-status">{{ error.statusCode || 404 }} / not found</div>
       <h1 class="h-section">
-        That page isn't here, so let's go back.
+        That page isn’t here, so let’s go back.
       </h1>
       <div class="cta">
         <a class="btn btn--primary" href="/" @click.prevent="handleError">

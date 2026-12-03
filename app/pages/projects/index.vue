@@ -1,7 +1,6 @@
 <template>
   <div class="page">
     <section class="wrap page-head">
-      <span class="eyebrow">Projects</span>
       <h1 class="h-section">
         Things I've shipped, in all shapes. Apps, scripts, bots, tools.
       </h1>

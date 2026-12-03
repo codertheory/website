@@ -1,34 +1,33 @@
 <template>
   <div class="page">
     <section class="wrap-narrow page-head">
-      <span class="eyebrow">Search</span>
       <h1 class="h-section">
         Look through everything here.
       </h1>
 
-      <div class="search-box">
+      <div class="srch-field">
         <input
           ref="input"
           v-model="q"
           type="search"
-          class="search-input"
+          class="srch-input"
           placeholder="Try swift, realtime, discord…"
           aria-label="Search projects and writing"
           autocomplete="off"
         >
-        <span class="search-count">{{ results.length }} {{ results.length === 1 ? 'result' : 'results' }}</span>
+        <span class="srch-count">{{ results.length }} {{ results.length === 1 ? 'result' : 'results' }}</span>
       </div>
     </section>
 
-    <section class="wrap-narrow search-results">
-      <p v-if="!q.trim()" class="search-hint">
+    <section class="wrap-narrow srch-results">
+      <p v-if="!q.trim()" class="srch-hint">
         Searching {{ projects?.length || 0 }} projects and {{ posts?.length || 0 }} posts by title,
         description, tech and topic.
       </p>
 
       <template v-else-if="results.length === 0">
         <TerminalPanel label="~ /codertheory" :lines="noHitLines" />
-        <p class="search-hint">
+        <p class="srch-hint">
           Nothing matches <b>{{ q }}</b>. Try a language, a platform, or a project name.
         </p>
       </template>
@@ -37,7 +36,7 @@
         v-for="r in results"
         :key="r.href"
         :to="r.href"
-        class="search-hit"
+        class="srch-hit"
       >
         <span class="kind">{{ r.kind }}</span>
         <span class="title">{{ r.title }}</span>

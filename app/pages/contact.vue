@@ -1,24 +1,23 @@
 <template>
   <div class="page">
     <section class="wrap page-head">
-      <span class="eyebrow">Contact</span>
-      <h1 class="h-section">
+      <h1>
         Send me a note. I read everything.
       </h1>
       <!-- Shown to visitors who arrive from the "Looking for work" status on the homepage. -->
       <!-- Shown to visitors who arrive from the "Android beta" button on Mangasteen. -->
-      <p v-if="isAndroid" class="contact-lede">
+      <p v-if="isAndroid" class="page-lede">
         The Android version is a closed test on Google Play. Send me the email of the Google account on your phone and I'll add you to the testers list.
       </p>
-      <p v-else-if="isRole" class="contact-lede">
+      <p v-else-if="isRole" class="page-lede">
         If you have a role in mind, tell me a bit about it and the stack. I usually reply within a day or two.
       </p>
-      <p v-else class="contact-lede">
+      <p v-else class="page-lede">
         Mentoring questions, project feedback, bug reports, or just hello. All welcome, and I usually reply within a day or two.
       </p>
     </section>
 
-    <section class="wrap section">
+    <section class="wrap contact-body">
       <div class="contact-grid">
         <div v-if="status === 'sent'" class="card contact-form contact-sent" role="status">
           <p class="contact-sent-h">{{ buttonLabel }}</p>
@@ -64,7 +63,7 @@
             >
               {{ buttonLabel }} <ArrowRight />
             </button>
-            <a class="form-hint" href="mailto:support@codertheory.dev">or email me directly →</a>
+            <a class="form-hint" href="mailto:support@codertheory.dev">or email me directly</a>
           </div>
           <!-- Shown with the email link above, not instead of it: a failed send is when it is needed. -->
           <p v-if="status === 'error'" class="form-hint form-hint--error" role="alert">{{ error }}</p>
@@ -82,7 +81,7 @@
               </div>
               <ExternalIcon />
             </a>
-            <a class="ch" href="https://github.com/codertheory">
+            <a class="ch" href="https://github.com/codertheory" target="_blank" rel="noopener">
               <span class="ic"><TechIcon :icon="UI_ICONS.github" /></span>
               <div class="body">
                 <div class="t">github.com/codertheory</div>

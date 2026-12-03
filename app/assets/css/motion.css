@@ -1,0 +1,155 @@
+/* ============================================================
+   Motion: brisk. 120 to 420ms, 8 to 16px, ease-out on arrival.
+   Only transform and opacity move. Under reduced motion every
+   animation ends at once (base.css) and the reveals never hide.
+   ============================================================ */
+
+/* ---------- Page transitions (View Transitions, nuxt.config) ---------- */
+::view-transition-old(root) { animation: vt-out var(--dur-short) var(--ease-in) both; }
+::view-transition-new(root) { animation: vt-in var(--dur-long) var(--ease-out) both; }
+@keyframes vt-out { to { opacity: 0; transform: translateY(calc(-1 * var(--move-s))); } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(var(--move-m)); } }
+
+/* The masthead stays put while the page under it changes. */
+.nav { view-transition-name: site-nav; }
+::view-transition-group(site-nav),
+::view-transition-old(site-nav),
+::view-transition-new(site-nav) { animation: none; }
+
+/* A project's icon and title travel between its row and its page. */
+::view-transition-group(proj-icon),
+::view-transition-group(proj-title) { animation-duration: var(--dur-long); animation-timing-function: var(--ease-out); }
+
+/* The theme toggle opens the new colourway from the button instead. */
+.theme-vt .nav, .theme-vt .nav-ink { view-transition-name: none; }
+.theme-vt::view-transition-old(root) { animation: none; mix-blend-mode: normal; }
+.theme-vt::view-transition-new(root) { animation: theme-reveal var(--dur-long) var(--ease-out); mix-blend-mode: normal; }
+@keyframes theme-reveal {
+  from { clip-path: circle(0 at var(--vt-x, 100%) var(--vt-y, 0)); }
+  to { clip-path: circle(150% at var(--vt-x, 100%) var(--vt-y, 0)); }
+}
+
+/* ---------- Home: the first screen arrives in order, once ---------- */
+@keyframes rise { from { opacity: 0; transform: translateY(var(--move-m)); } }
+.home .hero-id,
+.home .hero-graph,
+.home .hero-aside {
+  animation: rise var(--dur-long) var(--ease-out) backwards;
+  animation-delay: calc(var(--i, 0) * var(--stagger));
+}
+.home .hero-line { display: block; }
+.home .hero-id { --i: 3; }
+.home .hero-graph { --i: 4; }
+.home .hero-aside { --i: 5; }
+
+/* The amber underline under "Type", as on the old site: one stroke drawn
+   left to right. In the typed slogan (HeroSlogan) it draws once "Type" is in. */
+.scribble { position: relative; white-space: nowrap; }
+/* "Type" set in italic, by request (2026-12-02): Hack's own bold italic. */
+.hero-title .scribble { font-style: italic; }
+.scribble svg {
+  position: absolute;
+  /* In the descender zone of its own line, clear of the line below. */
+  left: -4%; right: -4%; bottom: -0.1em;
+  width: 108%; height: 0.3em;
+  color: var(--color-accent);
+  overflow: visible;
+}
+.scribble svg path { stroke-dasharray: 1; }
+.scribble.is-drawn svg path { animation: scribble-draw 700ms var(--ease-in-out) backwards; }
+@keyframes scribble-draw { from { stroke-dashoffset: 1; } }
+
+/* ---------- The typed slogan (HeroSlogan) ----------
+   With script, the letters wait hidden until the typing starts, then each
+   appears as it is typed (opacity only; the letters hold their places). If
+   the script never starts, they show themselves after 3s. */
+.js .typed:not(.is-typing) .typed-char,
+.js .typed:not(.is-typing) .scribble svg { opacity: 0; animation: typed-late 1ms 3s forwards; }
+@keyframes typed-late { to { opacity: 1; } }
+.typed.is-typing .typed-char:not(.is-on) { opacity: 0; }
+.typed.is-typing .scribble:not(.is-drawn) svg { opacity: 0; }
+/* The caret: no width and no height of its own (it sits on the baseline and
+   draws upward), so the line never moves as it comes and goes. */
+.typed-caret { position: relative; display: inline-block; width: 0; height: 0; }
+.typed-caret::after {
+  content: "";
+  position: absolute;
+  left: 0.02em; bottom: -0.12em;
+  width: 0.08em; height: 0.9em;
+  background: var(--color-accent);
+  animation: caret-blink 1s steps(1) infinite;
+}
+@keyframes caret-blink { 50% { opacity: 0; } }
+
+/* ---------- Scroll reveals (plugins/reveal.client.ts) ---------- */
+.reveal-on [data-reveal]:not(.is-in) { opacity: 0; transform: translateY(var(--move-m)); }
+.reveal-on [data-reveal] {
+  transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+  transition-delay: calc(var(--i, 0) * var(--stagger));
+}
+
+/* ---------- Hover and press ---------- */
+.prow-arrow { transition: color var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out); }
+.prow:hover:not(:has(.prow-ext:hover)) .prow-arrow,
+.prow:has(.prow-link:focus-visible) .prow-arrow { transform: translateX(var(--space-2xs)); }
+.prow:active .prow-arrow { transform: translateX(var(--move-s)); }
+
+.btn--primary .ti, .btn .ti { transition: transform var(--dur-short) var(--ease-out); }
+.btn:hover .ti { transform: translateX(2px); }
+
+.panels > a, a.card, a.now-strip { transition: border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out); }
+
+/* The amber rule under the nav marks the current page (AppHeader). On a
+   page change it travels as its own part of the view transition, so the
+   browser slides it from the old link to the new one in step with the page;
+   the rule itself jumps straight to its new place under the snapshots. */
+.nav-links { position: relative; }
+.nav-ink {
+  position: absolute;
+  left: 0; bottom: -1px;
+  width: 100px; height: 2px;
+  background: var(--color-accent);
+  transform-origin: left center;
+  transform: translateX(var(--ink-x, 0)) scaleX(var(--ink-s, 0));
+  transition: opacity var(--dur-short) var(--ease-out);
+  pointer-events: none;
+  view-transition-name: nav-ink;
+}
+::view-transition-group(nav-ink) { animation-duration: var(--dur-long); animation-timing-function: var(--ease-out); }
+::view-transition-old(nav-ink), ::view-transition-new(nav-ink) { animation: none; height: 100%; }
+::view-transition-old(nav-ink) { display: none; }
+.nav-links.has-ink .nav-link.is-active::after { opacity: 0; }
+
+/* The theme icon turns as it swaps. */
+.icon-btn { position: relative; }
+.icon-swap-enter-active, .icon-swap-leave-active { transition: transform var(--dur-short) var(--ease-out), opacity var(--dur-micro) var(--ease-out); }
+.icon-swap-leave-active { position: absolute; }
+.icon-swap-enter-from { transform: rotate(-90deg) scale(0.6); opacity: 0; }
+.icon-swap-leave-to { transform: rotate(90deg) scale(0.6); opacity: 0; }
+
+/* ---------- The bulb logo: gears turn, halo dots pulse in a ring ---------- */
+.hs-gear-a, .hs-main { transform-box: fill-box; transform-origin: center; }
+.hs-gear-b { transform-box: fill-box; transform-origin: center; animation: spin-rev 26s linear infinite; }
+.hs-dot { transform-box: fill-box; transform-origin: center; animation: dot-pulse 2.6s var(--ease-in-out) infinite; opacity: 0.5; }
+@keyframes dot-pulse {
+  0%, 100% { opacity: 0.35; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+@keyframes spin-rev { to { transform: rotate(-360deg); } }
+.hs-dot-0 { animation-delay: 0s; } .hs-dot-1 { animation-delay: 0.16s; } .hs-dot-2 { animation-delay: 0.32s; } .hs-dot-3 { animation-delay: 0.48s; }
+.hs-dot-4 { animation-delay: 0.64s; } .hs-dot-5 { animation-delay: 0.8s; } .hs-dot-6 { animation-delay: 0.96s; } .hs-dot-7 { animation-delay: 1.12s; }
+.hs-dot-8 { animation-delay: 1.28s; } .hs-dot-9 { animation-delay: 1.44s; } .hs-dot-10 { animation-delay: 1.6s; } .hs-dot-11 { animation-delay: 1.76s; }
+.hs-dot-12 { animation-delay: 1.92s; } .hs-dot-13 { animation-delay: 2.08s; } .hs-dot-14 { animation-delay: 2.24s; } .hs-dot-15 { animation-delay: 2.4s; }
+body.no-bulb-anim .hs-gear-a, body.no-bulb-anim .hs-gear-b, body.no-bulb-anim .hs-dot { animation: none !important; }
+body.no-bulb-anim .hs-dot { opacity: 0.7 !important; }
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+  .hs-gear-a, .hs-gear-b, .hs-dot { animation: none !important; }
+  .hs-dot { opacity: 0.7 !important; }
+  .reveal-on [data-reveal]:not(.is-in) { opacity: 1; transform: none; }
+  .home .hero-id, .home .hero-graph, .home .hero-aside { animation: none; }
+  .typed-caret { display: none; }
+  .scribble svg path { animation: none; }
+}

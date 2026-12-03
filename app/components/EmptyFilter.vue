@@ -5,10 +5,10 @@
       <button class="x" aria-label="Clear filter" @click="clear">×</button>
       <span>{{ copy.pillLabel }}: <b>{{ filter }}</b></span>
     </div>
-    <h2>{{ copy.headlinePrefix }} <em>{{ filter }}</em> {{ copy.headlineSuffix }}</h2>
+    <h2 class="ef-title">{{ copy.headlinePrefix }} {{ filter }} {{ copy.headlineSuffix }}</h2>
     <p class="body">{{ body }}</p>
     <div class="es-ctas">
-      <button class="btn btn--primary" @click="clear">← Show everything</button>
+      <button class="btn btn--primary" @click="clear">Show everything</button>
       <NuxtLink class="btn btn--ghost" to="/contact">{{ copy.secondary }}</NuxtLink>
     </div>
     <div v-if="alts.length > 0" class="alt-tags">

@@ -3,12 +3,7 @@
        back with nothing, then a waiting prompt. Decorative, so it is hidden
        from screen readers; the copy beside it carries the message. -->
   <div class="term" aria-hidden="true">
-    <div class="term-bar">
-      <span class="tdot tdot--close" />
-      <span class="tdot tdot--min" />
-      <span class="tdot tdot--max" />
-      <span class="term-label">{{ label }}</span>
-    </div>
+    <div class="term-label">{{ label }}</div>
     <div class="term-body">
       <!-- Text is interpolated so the template compiler keeps its spacing. -->
       <div v-for="(line, i) in lines" :key="i" :class="['term-line', `term-line--${line.kind}`]">

@@ -43,7 +43,8 @@ What a neighbouring portfolio could not copy is the project writing: each projec
 ## Brand Commitments
 
 - Name: codertheory, at codertheory.dev.
-- The bulb-and-gears logo, the amber and warm-paper palette, and the hard-offset "stamp" shadows stay as they are (confirmed 2026-10-05).
+- The bulb-and-gears logo and the amber stay. The warm-paper palette, Fraunces and the hard-offset "stamp" shadows were retired on 2026-12-02, when Lucas chose a full Hallmark redesign in a new direction: the Console theme (light `paper`, dark `graphite`), locked in `design.md`. This replaces the 2026-10-05 commitment.
+- The site should read as a programmer's home and a small software brand, and still feel welcoming (stated 2026-12-02).
 - Voice: plain, modest and candid. No em dashes and no exclamation marks in anything public.
 
 ## Evidence on Hand
