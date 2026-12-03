@@ -11,15 +11,15 @@
    cool is an instrument (a date, a version, a domain).
    The amber is the bulb logo's yellow.
    ============================================================ */
-/* Three faces, self-hosted Latin subsets (SIL Open Font Licence):
-   Syne (display, variable, used at 700 and 800), DM Sans (body, variable,
-   used at 400 and 500, plus the 400 italic for emphasis in prose) and
-   Space Mono (labels, nav, tags, dates, code; 400 and 700). */
-@font-face { font-family: "Syne"; src: url("/fonts/syne-700-800.woff2") format("woff2"); font-weight: 700 800; font-style: normal; font-display: swap; }
-@font-face { font-family: "DM Sans"; src: url("/fonts/dm-sans-400-500.woff2") format("woff2"); font-weight: 400 500; font-style: normal; font-display: swap; }
-@font-face { font-family: "DM Sans"; src: url("/fonts/dm-sans-italic-400.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
-@font-face { font-family: "Space Mono"; src: url("/fonts/space-mono-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: "Space Mono"; src: url("/fonts/space-mono-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+/* Hack Nerd Font Mono, MIT (Source Foundry) and Bitstream Vera licences. */
+@font-face { font-family: "Hack Nerd Font Mono"; src: url("/fonts/hack-nerd-mono-regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Hack Nerd Font Mono"; src: url("/fonts/hack-nerd-mono-bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Hack Nerd Font Mono"; src: url("/fonts/hack-nerd-mono-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Hack Nerd Font Mono"; src: url("/fonts/hack-nerd-mono-bolditalic.woff2") format("woff2"); font-weight: 700; font-style: italic; font-display: swap; }
+@font-face { font-family: "IBM Plex Sans"; src: url("/fonts/ibm-plex-sans-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "IBM Plex Sans"; src: url("/fonts/ibm-plex-sans-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "IBM Plex Sans"; src: url("/fonts/ibm-plex-sans-500-normal.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "IBM Plex Sans"; src: url("/fonts/ibm-plex-sans-600-normal.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
 
 :root {
   color-scheme: light;
@@ -28,7 +28,7 @@
   --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
   --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
   --text-display-s: clamp(1.75rem, 3vw + 0.5rem, 3rem); --text-display: clamp(2.25rem, 3.6vw + 1rem, 4.25rem);
-  --text-marquee: clamp(2.5rem, 6vw, 5rem);
+  --text-marquee: clamp(2.5rem, 5.6vw, 6rem);
   --text-section: clamp(1.75rem, 1.8vw + 1rem, 2.75rem); --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem); --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
@@ -67,18 +67,13 @@
   --color-code-cool: oklch(77% 0.12 245); --color-code-rule: oklch(31% 0.01 250);
   --color-code-inline: var(--color-paper-3);
 
-  /* Three tiers (2026-12-02, by request): Syne for the brand and headings,
-     DM Sans for reading, Space Mono for small labels, nav, tags, dates and
-     code. Space Mono never sets a paragraph. */
-  --font-display: "Syne", sans-serif;
-  --font-body: "DM Sans", sans-serif;
-  --font-mono: "Space Mono", monospace;
-
-  /* Type roles. */
-  --text-body: 1.0625rem; --leading-body: 1.65;
-  --text-meta: 0.75rem; --tracking-meta: 0.06em;
-  --leading-hero: 0.95; --tracking-hero: -0.035em; --tracking-wordmark: -0.04em; --hero-weight: 800;
-  --leading-display: 1.05;
+  /* Hack Nerd Font Mono for headings, nav, labels, buttons and code; IBM
+     Plex Sans for reading copy (2026-12-02, by request). Both self-hosted
+     from public/fonts, subset to Latin (so no Nerd icon glyphs). */
+  --font-display: "Hack Nerd Font Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-body: var(--font-display);
+  --font-outlier: var(--font-display);
+  --font-prose: "IBM Plex Sans", ui-sans-serif, -apple-system, "Segoe UI", sans-serif;
 
   --radius-card: 10px; --radius-pill: 6px; --radius-btn: 8px; --radius-chip: 4px; --rule-hair: 1px;
   --shadow-float: 0 -2px 14px oklch(30% 0.04 70 / 0.10), 0 24px 48px -16px oklch(25% 0.04 70 / 0.35);  /* lifts the terminal off the page on every side */

@@ -227,11 +227,11 @@ export default defineNuxtConfig({
         // Iowan Old Style / Times New Roman for every visitor.
         experimental: {processCSSVariables: true},
         families: [
-            // Syne, DM Sans and Space Mono, self-hosted: their @font-face
-            // rules are in tokens.css, so @nuxt/fonts must not fetch them.
-            {name: 'Syne', provider: 'none'},
-            {name: 'DM Sans', provider: 'none'},
-            {name: 'Space Mono', provider: 'none'}
+            // Hack Nerd Font Mono for headings and UI, IBM Plex Sans for
+            // reading copy. Both self-hosted: their @font-face rules are in
+            // tokens.css, so @nuxt/fonts must not fetch them.
+            {name: 'Hack Nerd Font Mono', provider: 'none'},
+            {name: 'IBM Plex Sans', provider: 'none'}
         ]
     },
 
@@ -245,11 +245,11 @@ export default defineNuxtConfig({
                 {rel: 'icon', type: 'image/png', sizes: '16x16', href: '/icon-16.png'},
                 {rel: 'apple-touch-icon', href: '/apple-touch-icon.png'},
                 {rel: 'manifest', href: '/site.webmanifest'},
-                // The faces every page's first screen sets text in, fetched with
-                // the HTML rather than after the CSS, so the swap lands sooner.
-                {rel: 'preload', as: 'font', type: 'font/woff2', href: '/fonts/syne-700-800.woff2', crossorigin: ''},
-                {rel: 'preload', as: 'font', type: 'font/woff2', href: '/fonts/dm-sans-400-500.woff2', crossorigin: ''},
-                {rel: 'preload', as: 'font', type: 'font/woff2', href: '/fonts/space-mono-400.woff2', crossorigin: ''},
+                // The faces every page sets text in, fetched with the HTML
+                // rather than after the CSS, so the mono swap lands sooner.
+                {rel: 'preload', as: 'font', type: 'font/woff2', href: '/fonts/hack-nerd-mono-regular.woff2', crossorigin: ''},
+                {rel: 'preload', as: 'font', type: 'font/woff2', href: '/fonts/hack-nerd-mono-bold.woff2', crossorigin: ''},
+                {rel: 'preload', as: 'font', type: 'font/woff2', href: '/fonts/ibm-plex-sans-400-normal.woff2', crossorigin: ''},
             ],
             meta: [
                 {name: 'theme-color', content: '#F4C669', media: '(prefers-color-scheme: light)'},
