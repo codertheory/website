@@ -1,6 +1,7 @@
 {
   "name": "codertheory",
   "type": "module",
+  "packageManager": "npm@11.20.0",
   "private": true,
   "scripts": {
     "build": "nuxt build",
