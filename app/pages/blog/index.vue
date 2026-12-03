@@ -2,7 +2,7 @@
   <div class="page">
     <section class="wrap page-head">
       <h1 class="h-section">
-        Notes from the workbench, on teaching, shipping, and the why behind the keystrokes.
+        Writing about the things I build and why I built them that way.
       </h1>
     </section>
 
@@ -97,6 +97,6 @@
 
     useSiteSeo({
         title: 'Blog',
-        description: 'Notes from the workbench, on teaching, shipping, and the why behind the keystrokes.'
+        description: 'Lucas writing about the things he builds and why he built them that way.'
     })
 </script>

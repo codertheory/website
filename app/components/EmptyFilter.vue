@@ -41,14 +41,14 @@
             pillLabel: 'filter',
             headlinePrefix: 'Nothing tagged',
             headlineSuffix: 'yet.',
-            body: "It's a thin shelf for now. Try a neighbouring category, or come back when I've finished the thing on the workbench.",
+            body: "There isn't much here yet. Try another category, or show everything.",
             secondary: 'Tell me what to build next'
         },
         blog: {
             pillLabel: 'category',
             headlinePrefix: 'Nothing under',
             headlineSuffix: 'yet.',
-            body: 'I write across topics in batches. The next "{filter}" piece is usually a couple of posts away.',
+            body: 'Try another topic, or show everything.',
             secondary: 'Tell me what to write next'
         }
     } as const

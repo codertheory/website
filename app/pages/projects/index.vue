@@ -2,10 +2,10 @@
   <div class="page">
     <section class="wrap page-head">
       <h1 class="h-section">
-        Things I've shipped, in all shapes. Apps, scripts, bots, tools.
+        Things I've shipped. Apps, scripts, bots and tools.
       </h1>
       <p class="page-lede">
-        Some are alive and growing, some are sleeping peacefully. They all taught me something worth keeping.
+        Some I'm still working on and some I've stopped, but I learned something from every one of them.
       </p>
     </section>
 
@@ -79,7 +79,7 @@
 
     useSiteSeo({
         title: 'Projects',
-        description: "Things Lucas has shipped. Apps, scripts, bots and tools, some alive and growing, some sleeping peacefully."
+        description: "Things Lucas has shipped. Apps, scripts, bots and tools, some still in progress and some archived."
     })
 
 </script>

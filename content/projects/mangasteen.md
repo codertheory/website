@@ -45,9 +45,9 @@ features:
     d: One Kotlin Multiplatform project ships to Android and iOS, with the same look/feel/gestures on both.
   - t: Open extension ecosystem
     d: Sources are sandboxed JavaScript scripts running in an embedded QuickJS engine. Pull from the public repo or write your own from the SDK template. Neither one needs an app update.
-  - t: A reader that gets out of the way
-    d: Three modes (webtoon, manga, comic), pinch-zoom in all of them, and pull-to-load chapter navigation with a haptic confirm, so no chrome buttons end up fighting for thumb space.
-  - t: Library that scales
+  - t: The reader
+    d: Three modes (webtoon, manga, comic), pinch-zoom in all of them, and pull-to-load chapter navigation with a haptic confirm, so there are no extra buttons in the way of your thumbs.
+  - t: A library for big collections
     d: Categories with reorderable tabs, multi-select bulk actions, tri-state chapter filters, and clear "source missing" states so library entries hold together when an extension isn't available.
 why: |
   My friends were stuck on readers that had not shipped a real update in months and were starting to break, so I built them one that actually gets maintained. It is also my first mobile app, which meant my first TestFlight, my first Play Store listing, and a lot of figuring out how each store actually works. There is something quietly nice about making a thing your friends use without having to talk them into it.
@@ -55,7 +55,7 @@ why: |
 
 ## What it is
 
-Mangasteen is a cross-platform manga reader for iOS and Android, built on a single Kotlin Multiplatform codebase with a Compose Multiplatform UI. It's structured around an open extension ecosystem, so the catalog is whatever community sources you add rather than a curated walled garden.
+Mangasteen is a cross-platform manga reader for iOS and Android, built on a single Kotlin Multiplatform codebase with a Compose Multiplatform UI. It's structured around an open extension ecosystem, so the catalog is whatever community sources you add rather than a fixed list I picked.
 
 It starts with manga, but the reader and the library are general enough that nothing really stops it growing into other paginated stuff later on.
 
@@ -63,7 +63,7 @@ It starts with manga, but the reader and the library are general enough that not
 
 There are three reading modes: webtoon as a vertical strip, manga paged right-to-left, and comic paged left-to-right. Pinch-zoom works in all of them, webtoon included, and images are decoded at source resolution so pages stay sharp at their native dimensions.
 
-Chapter navigation is a pull rather than a button. Pull past the end of a chapter to load the next one, or past the start for the previous, with a subtle haptic when you've pulled far enough and a preview banner that grows as you go, so you know what's coming before you commit. Chapters only mark as read once you reach the dedicated end card in paged mode, or scroll past every loaded image in webtoon, which stops them ticking over early.
+Chapter navigation is a pull rather than a button. Pull past the end of a chapter to load the next one, or past the start for the previous, with a small haptic when you've pulled far enough and a preview banner that grows as you go, so you know what's coming before you commit. Chapters only mark as read once you reach the dedicated end card in paged mode, or scroll past every loaded image in webtoon, which stops them ticking over early.
 
 ## Library
 
@@ -89,7 +89,7 @@ Chapter downloads run in the background through KMP WorkManager, three at a time
 
 Backup and restore covers the library, categories, history and settings, for moving devices or recovering from a reinstall. Theming is Material 3, defaulting to a custom light and dark palette based on the mangosteen fruit. Reading history gives you quick resume.
 
-Android gets in-app updates that download silently in the background, with a blocking full-screen flow reserved for high-priority ones, while iOS ships through TestFlight on every push to `main`. A short first-run flow sets the reading mode and theme.
+Android gets in-app updates that download silently in the background, with a blocking full-screen flow reserved for high-priority ones, while iOS is on the App Store, with betas going to TestFlight on every push to `main`. A short first-run flow sets the reading mode and theme.
 
 ## Under the hood
 

@@ -5,8 +5,8 @@
         What I'm working on at the moment.
       </h1>
       <p class="page-lede">
-        A <a href="https://nownownow.com/about" target="_blank" rel="noopener">now page</a>:
-        not a changelog, not a CV. Just whatever has my attention right now.
+        A <a href="https://nownownow.com/about" target="_blank" rel="noopener">now page</a>,
+        so it is just whatever has my attention right now.
       </p>
     </section>
 
@@ -56,6 +56,6 @@
 
     useSiteSeo({
         title: 'Now',
-        description: "What Lucas is working on at the moment, the current focus and what's on the workbench."
+        description: "What Lucas is working on at the moment."
     })
 </script>

@@ -115,7 +115,7 @@
     }
 
     useSiteSeo({
-        description: "Lucas builds small software, mentors newer engineers, and writes about the why behind the code. Projects, posts, and the workshop in one place."
+        description: "Lucas is a self-taught full-stack developer in Edmonton. This is where he keeps the apps he builds and why he built them."
     })
 
     // Who the site belongs to, for search results: the person and the site.

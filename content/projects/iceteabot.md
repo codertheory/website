@@ -24,9 +24,9 @@ features:
   - t: Moderation toolkit
     d: Roles, kicks/bans, mute timers. The basics every small server ends up needing.
   - t: Server utilities
-    d: Welcome messages, channel cleanup, info commands. The quiet plumbing that keeps a server tidy.
+    d: Welcome messages, channel cleanup, info commands. The stuff that keeps a server tidy.
   - t: Fun commands
-    d: The commands you write because someone in chat asked for them. Quotes, reactions, in-jokes baked into code.
+    d: The commands you write because someone in chat asked for them. Quotes, reactions and a lot of in-jokes.
 why: |
   I learned Python off YouTube videos and this is the thing I built with it, so it is the first code I ever wrote that other people actually used. discord.py was my first go at async, my first repo, and my first time opening something I wrote a week earlier and not recognising any of it. I kept it running on a few small servers for years before I let it rest. It is the project that turned programming from a hobby into the thing I wanted to do for a living.
 ---
