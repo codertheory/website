@@ -45,8 +45,6 @@
 /* The amber underline under "Type", as on the old site: one stroke drawn
    left to right. In the typed slogan (HeroSlogan) it draws once "Type" is in. */
 .scribble { position: relative; white-space: nowrap; }
-/* "Type" set in italic, by request (2026-12-02): Hack's own bold italic. */
-.hero-title .scribble { font-style: italic; }
 .scribble svg {
   position: absolute;
   /* In the descender zone of its own line, clear of the line below. */

@@ -12,7 +12,7 @@
 }
 .es-block h2 {
   margin: 0 auto var(--space-sm);
-  font-size: var(--text-section); line-height: 1.1;
+  font-size: var(--text-section);
 }
 .es-block p.body { max-width: 52ch; margin: 0 auto var(--space-lg); color: var(--color-muted); }
 /* An empty collection sits centred on the page: the terminal, the copy and
@@ -30,7 +30,7 @@
   background: var(--color-code-bg); color: var(--color-code-ink);
   border: var(--rule-hair) solid var(--color-code-rule);
   border-radius: var(--radius-card);
-  font-family: var(--font-outlier); font-variant-numeric: tabular-nums slashed-zero;
+  font-family: var(--font-mono); font-variant-numeric: tabular-nums slashed-zero;
   font-size: var(--text-sm);
   overflow: hidden;
   /* Floating: a soft shadow on every side, over the same hard amber stamp
@@ -38,8 +38,8 @@
   box-shadow: 0 8px 0 var(--color-stamp), var(--shadow-float);
 }
 .term-label {
-  padding: var(--space-sm) var(--space-lg) 0;
-  font-size: var(--text-xs); color: var(--color-code-muted);
+  padding: var(--space-sm) var(--space-lg) 0; color: var(--color-code-muted);
+  font-family: var(--font-mono); font-size: var(--text-meta); font-weight: 400; text-transform: uppercase; letter-spacing: var(--tracking-meta);
 }
 .term-body { padding: var(--space-sm) var(--space-lg) var(--space-lg); line-height: 1.7; overflow-x: auto; white-space: pre; }
 .term .pmpt { color: var(--color-code-accent); }
@@ -81,21 +81,21 @@
   padding: var(--space-2xs) var(--space-sm) var(--space-2xs) var(--space-2xs);
   border-radius: var(--radius-chip);
   background: var(--color-accent-soft); color: var(--color-ink);
-  font-size: var(--text-sm); font-weight: 500;
+  font-family: var(--font-mono); font-size: var(--text-meta); font-weight: 400; text-transform: uppercase; letter-spacing: var(--tracking-meta);
 }
-.es-v5 .pill b { font-weight: 600; }
+.es-v5 .pill b { font-weight: 700; }
 .es-v5 .pill .x {
   width: 24px; height: 24px;
   display: inline-flex; align-items: center; justify-content: center;
   border: 0; border-radius: var(--radius-chip);
   background: var(--color-ink); color: var(--color-paper);
-  font-weight: 600; cursor: pointer;
+  font-weight: 500; cursor: pointer;
   transition: background-color var(--dur-short) var(--ease-out);
 }
 .es-v5 .pill .x:hover { background: var(--color-ink-2); }
 .es-v5 .pill .x:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .es-v5 .pill .x:active { background: var(--color-muted); }
-.es-v5 h2 { margin: 0 0 var(--space-sm); font-size: var(--text-section); line-height: 1.1; }
+.es-v5 h2 { margin: 0 0 var(--space-sm); font-size: var(--text-section); }
 .es-v5 p.body { margin: 0 0 var(--space-lg); color: var(--color-muted); }
 .es-v5 .alt-tags {
   display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs);
@@ -106,9 +106,9 @@
   padding: var(--space-xs) var(--space-sm);
   border: var(--rule-hair) solid var(--color-rule);
   border-radius: var(--radius-pill);
-  background: var(--color-paper-2); color: var(--color-ink-2);
-  font-size: var(--text-sm); font-weight: 500; cursor: pointer;
+  background: var(--color-paper-2); color: var(--color-ink-2); cursor: pointer;
   transition: border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+  font-family: var(--font-mono); font-size: var(--text-meta); font-weight: 400; text-transform: uppercase; letter-spacing: var(--tracking-meta);
 }
 .es-v5 .alt-tags .alt:hover { border-color: var(--color-rule-2); background: var(--color-paper-3); color: var(--color-ink); }
 .es-v5 .alt-tags .alt:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
@@ -123,11 +123,11 @@
   padding: var(--space-lg) 0;
   border-top: var(--rule-hair) solid var(--color-rule);
   border-bottom: var(--rule-hair) solid var(--color-rule);
-  font-family: var(--font-display); font-size: var(--text-lg); line-height: 1.35; font-weight: 500;
   color: var(--color-ink-2);
+  font-family: var(--font-display); font-weight: 700; letter-spacing: -0.02em; line-height: var(--leading-display); font-size: var(--text-lg);
 }
 
 @media (pointer: coarse) {
   .es-v5 .alt-tags .alt { min-height: 44px; }
 }
-.es-feed em { font-style: normal; font-weight: 600; color: var(--color-ink); }
+.es-feed em { font-style: normal; font-weight: 500; color: var(--color-ink); }
