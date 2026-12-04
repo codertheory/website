@@ -25,7 +25,7 @@
    panel, dark in both colourways. A filename line, no window chrome. */
 .term {
   max-width: 640px;
-  margin: 0 0 calc(var(--space-lg) + 8px);
+  margin: 0 0 var(--space-lg);
   text-align: left;
   background: var(--color-code-bg); color: var(--color-code-ink);
   border: var(--rule-hair) solid var(--color-code-rule);
@@ -33,9 +33,8 @@
   font-family: var(--font-outlier); font-variant-numeric: tabular-nums slashed-zero;
   font-size: var(--text-sm);
   overflow: hidden;
-  /* Floating: a soft shadow on every side, over the same hard amber stamp
-     as the showcase. */
-  box-shadow: 0 8px 0 var(--color-stamp), var(--shadow-float);
+  /* Flat (2026-12-04, Lucas, after a critique): no stamp and no float. It keeps
+     the code ground, which is what makes it a terminal. */
 }
 .term-label {
   padding: var(--space-sm) var(--space-lg) 0;
