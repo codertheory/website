@@ -26,11 +26,15 @@
               :fetchpriority="i === home && j === 0 ? 'high' : undefined"
             />
           </template>
-          <!-- No screenshot yet: the project's own icon, large, and nothing pretending to be one. -->
-          <div v-else :class="['showcase-still', 'showcase-poster', { 'is-on': i === active }]" aria-hidden="true">
-            <div :class="['icon-mark', 'showcase-poster-icon', { 'icon-mark--img': item.project.iconImage && !item.project.iconImageTile, 'icon-mark--tile': item.project.iconImage && item.project.iconImageTile }]">
-              <ProjectIcon :image="item.project.iconImage" :image-dark="item.project.iconImageDark" :glyph="item.project.icon" alt="" />
-            </div>
+          <!-- No screenshot yet, and none may be invented: the project's own
+               "why" in his words, set on the plain stage (2026-12-04). -->
+          <div v-else :class="['showcase-still', 'showcase-why', { 'is-on': i === active }]" :aria-hidden="i === active ? undefined : 'true'">
+            <p class="showcase-why-text">
+              <template v-for="(seg, k) in item.why" :key="k">
+                <em v-if="seg.em">{{ seg.text }}</em>
+                <template v-else>{{ seg.text }}</template>
+              </template>
+            </p>
           </div>
         </template>
         <!-- Which of the active project's screenshots is showing; each one is a button. -->
@@ -105,6 +109,7 @@
         iconImageTile?: boolean
         links?: ProjectLink[]
         screenshots?: Shot[]
+        why?: string
         [key: string]: unknown
     }
 
@@ -131,6 +136,7 @@
             slug,
             project,
             shots,
+            why: emphasisSegments(project.why),
             live,
             domain: live?.kind === 'site' ? live.href.replace(/^https?:\/\//, '').replace(/\/$/, '') : '',
             href: `/projects/${slug}`

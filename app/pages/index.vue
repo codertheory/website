@@ -1,8 +1,8 @@
 <template>
   <div class="page home">
-    <!-- Hero: the whole first screen. The line, who he is, the door to the work. -->
+    <!-- Hero: the line, who he is, the door to the work. It stops short of the
+         fold (2026-12-04) so the top of the showcase below shows on load. -->
     <section class="hero wrap" aria-labelledby="hero-title">
-      <span class="hero-stars" aria-hidden="true"><span /></span>
       <!-- One column, top to bottom: the line, who he is, what he does, the door. -->
       <div class="hero-stack">
         <HeroSlogan />
@@ -17,23 +17,35 @@
           </NuxtLink>
           <a class="hero-github" href="https://github.com/codertheory/" target="_blank" rel="noopener"><TechIcon :icon="UI_ICONS.github" /> GitHub</a>
         </div>
-        <div class="hero-graph">
-          <ContributionGraph />
-        </div>
-        <div class="hero-aside">
-          <p class="hero-sub">
-            I'm a self-taught full-stack developer in Edmonton. Over 7 years of Python on the back and Vue or React on the front, and lately a lot of Kotlin and Swift for my own apps.
-          </p>
-          <NuxtLink class="btn btn--primary" to="/projects">See what I've built</NuxtLink>
+        <!-- Phones only: the stack is too tall there for the showcase to peek
+             in, so the apps themselves sit in the first screen as a row. -->
+        <nav v-if="featured.length" class="hero-work" aria-label="Projects">
+          <NuxtLink v-for="p in featured" :key="p.path" class="hero-work-item" :to="p.path || '/projects'">
+            <div class="proj-thumb prow-thumb">
+              <div :class="['icon-mark', { 'icon-mark--img': p.iconImage && !p.iconImageTile, 'icon-mark--tile': p.iconImage && p.iconImageTile }]">
+                <ProjectIcon :image="p.iconImage" :image-dark="p.iconImageDark" :glyph="p.icon" alt="" />
+              </div>
+            </div>
+            <span class="hero-work-name">{{ p.title }}</span>
+          </NuxtLink>
+        </nav>
+        <!-- Side by side from tablet up, so the hero is short enough for the
+             showcase to show under it; stacked on phones. -->
+        <div class="hero-lower">
+          <div class="hero-graph">
+            <ContributionGraph />
+          </div>
+          <div class="hero-aside">
+            <p class="hero-sub">
+              I'm a self-taught full-stack developer in Edmonton. Over 7 years of Python on the back and Vue or React on the front, and lately a lot of Kotlin and Swift for my own apps.
+            </p>
+            <NuxtLink class="btn btn--primary" to="/projects">See what I've built</NuxtLink>
+          </div>
         </div>
       </div>
-      <!-- The cue down to the next section. -->
-      <a v-if="featured.length" class="hero-cue" href="#featured" aria-label="Featured projects">
-        <ArrowRight :size="22" />
-      </a>
     </section>
 
-    <!-- The featured apps on their own band, below the first screen. A plain
+    <!-- The featured apps on their own band, right under the hero. A plain
          wrapper takes the scroll reveal (the panel's classes are reactive). -->
     <section v-if="featured.length" id="featured" class="featured wrap" aria-labelledby="featured-title">
       <h2 id="featured-title" class="path-h featured-head">Things I've built</h2>

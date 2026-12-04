@@ -8,7 +8,7 @@ export const useProjectList = () =>
             .order('date', 'DESC')
             .select(
                 'path', 'title', 'tag', 'date', 'status', 'statusLabel', 'platforms', 'type',
-                'stack', 'icon', 'iconImage', 'iconImageDark', 'iconImageTile', 'links', 'screenshots'
+                'stack', 'icon', 'iconImage', 'iconImageDark', 'iconImageTile', 'links', 'screenshots', 'why'
             )
             .all()
     )

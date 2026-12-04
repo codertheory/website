@@ -2,19 +2,17 @@
    Home: a marquee head, the apps as panels, the path as a trail.
    ============================================================ */
 .home .hero {
-  /* The whole first screen under the masthead, its content in the middle;
-     the showcase stays out of sight until the page scrolls. */
+  /* The hero stops short of the fold (2026-12-04, Lucas, after a critique): its
+     height is its content, so the top of the showcase shows on load. */
   position: relative;
-  min-height: calc(100svh - var(--header-h));
   display: flex;
   flex-direction: column;
   justify-content: center;
-  /* Room at the foot for the cue. */
-  padding-block: var(--space-xl) calc(44px + var(--space-lg) + var(--space-md));
+  padding-block: var(--space-lg) var(--space-xl);
 }
-/* The whole first screen sits on one gradient, from behind the header to
-   the seam above the showcase: warm light high on the left, a honey glow
-   low on the right, settling to paper. Drawn full bleed past the container. */
+/* The hero sits on one gradient, from behind the header to the seam above the
+   showcase: warm light high on the left, a honey glow low on the right,
+   settling to paper. Drawn full bleed past the container. */
 .home .hero::before {
   content: "";
   position: absolute;
@@ -29,109 +27,17 @@
     linear-gradient(160deg, var(--color-hero-top) 0%, var(--color-hero-mid) 50%, var(--color-hero-end) 100%);
 }
 
-/* Stars: sparse dots drifting slowly up behind the hero, two layers at
-   different sizes and speeds. Each layer is a repeating tile moved up by
-   exactly one tile, so the loop never shows a seam; transform only. They
-   thin out toward the bottom of the screen. */
-.hero-stars {
-  position: absolute;
-  top: calc(-1 * var(--header-h));
-  bottom: 0;
-  left: -100vmax; right: -100vmax;
-  z-index: -1;
-  overflow: hidden;
-  pointer-events: none;
-  mask-image: linear-gradient(to bottom, black 55%, transparent);
-}
-.hero-stars::before, .hero-stars::after, .hero-stars > span {
-  content: "";
-  position: absolute;
-  inset: 0 0 calc(-1 * var(--tile)) 0;
-  background-size: var(--tile-w) var(--tile);
-  animation: stars-rise var(--rise) linear infinite;
-}
-/* Three layers on large tiles of unrelated sizes, dots jittered inside each,
-   so the repeat is never readable on one screen. */
-.hero-stars::before {
-  --tile-w: 1130px; --tile: 790px; --rise: 110s;
-  background-image:
-    radial-gradient(circle at 59.1% 55.3%, var(--color-hero-star) 1px, transparent 1.6px),
-    radial-gradient(circle at 42.9% 40.9%, var(--color-hero-star) 1px, transparent 1.6px),
-    radial-gradient(circle at 4.5% 20.9%, var(--color-hero-star) 1px, transparent 1.6px),
-    radial-gradient(circle at 20.6% 40.2%, var(--color-hero-star) 1px, transparent 1.6px),
-    radial-gradient(circle at 64.5% 31.5%, var(--color-hero-star) 1px, transparent 1.6px),
-    radial-gradient(circle at 29.0% 13.0%, var(--color-hero-star) 1px, transparent 1.6px),
-    radial-gradient(circle at 29.8% 57.1%, var(--color-hero-star) 1px, transparent 1.6px),
-    radial-gradient(circle at 8.0% 54.3%, var(--color-hero-star) 1px, transparent 1.6px),
-    radial-gradient(circle at 11.9% 86.5%, var(--color-hero-star) 1px, transparent 1.6px),
-    radial-gradient(circle at 93.5% 87.8%, var(--color-hero-star) 1px, transparent 1.6px),
-    radial-gradient(circle at 65.0% 87.5%, var(--color-hero-star) 1px, transparent 1.6px),
-    radial-gradient(circle at 40.3% 86.8%, var(--color-hero-star) 1px, transparent 1.6px),
-    radial-gradient(circle at 83.6% 21.2%, var(--color-hero-star) 1px, transparent 1.6px),
-    radial-gradient(circle at 71.2% 18.5%, var(--color-hero-star) 1px, transparent 1.6px),
-    radial-gradient(circle at 91.1% 34.3%, var(--color-hero-star) 1px, transparent 1.6px),
-    radial-gradient(circle at 82.8% 58.8%, var(--color-hero-star) 1px, transparent 1.6px);
-}
-.hero-stars::after {
-  --tile-w: 1370px; --tile: 1010px; --rise: 75s;
-  opacity: 0.8;
-  background-image:
-    radial-gradient(circle at 91.4% 38.3%, var(--color-hero-star) 1.5px, transparent 2.1px),
-    radial-gradient(circle at 43.2% 59.6%, var(--color-hero-star) 1.5px, transparent 2.1px),
-    radial-gradient(circle at 49.3% 94.5%, var(--color-hero-star) 1.5px, transparent 2.1px),
-    radial-gradient(circle at 80.9% 6.7%, var(--color-hero-star) 1.5px, transparent 2.1px),
-    radial-gradient(circle at 19.7% 89.8%, var(--color-hero-star) 1.5px, transparent 2.1px),
-    radial-gradient(circle at 11.3% 7.0%, var(--color-hero-star) 1.5px, transparent 2.1px),
-    radial-gradient(circle at 46.1% 27.5%, var(--color-hero-star) 1.5px, transparent 2.1px);
-}
-.hero-stars > span {
-  --tile-w: 890px; --tile: 670px; --rise: 140s;
-  opacity: 0.6;
-  background-position: 311px 97px;
-  background-image:
-    radial-gradient(circle at 48.8% 7.1%, var(--color-hero-star) 0.9px, transparent 1.5px),
-    radial-gradient(circle at 55.4% 56.0%, var(--color-hero-star) 0.9px, transparent 1.5px),
-    radial-gradient(circle at 86.7% 55.8%, var(--color-hero-star) 0.9px, transparent 1.5px),
-    radial-gradient(circle at 81.5% 7.5%, var(--color-hero-star) 0.9px, transparent 1.5px),
-    radial-gradient(circle at 44.6% 45.7%, var(--color-hero-star) 0.9px, transparent 1.5px),
-    radial-gradient(circle at 90.4% 34.1%, var(--color-hero-star) 0.9px, transparent 1.5px),
-    radial-gradient(circle at 59.0% 82.4%, var(--color-hero-star) 0.9px, transparent 1.5px),
-    radial-gradient(circle at 14.2% 18.7%, var(--color-hero-star) 0.9px, transparent 1.5px),
-    radial-gradient(circle at 86.6% 80.5%, var(--color-hero-star) 0.9px, transparent 1.5px),
-    radial-gradient(circle at 28.1% 82.5%, var(--color-hero-star) 0.9px, transparent 1.5px),
-    radial-gradient(circle at 11.0% 67.3%, var(--color-hero-star) 0.9px, transparent 1.5px),
-    radial-gradient(circle at 12.7% 33.9%, var(--color-hero-star) 0.9px, transparent 1.5px);
-}
-/* Stars belong to the night: dark mode only (2026-12-02, by request). */
-:root:not([data-theme="dark"]) .hero-stars { display: none; }
-@keyframes stars-rise { to { transform: translateY(calc(-1 * var(--tile))); } }
-@media (prefers-reduced-motion: reduce) { .hero-stars::before, .hero-stars::after, .hero-stars > span { animation: none; } }
-
-/* Short windows (most laptops): the stack closes up so the whole first
-   screen still fits. */
-@media (max-height: 940px) {
-  .home .hero .hero-stack, .home .hero .hero-aside { gap: var(--space-lg); }
-  .home .hero .hero-stack .hero-id { margin-top: var(--space-xs); }
-}
-@media (max-height: 860px) {
-  .home .hero { padding-top: var(--space-sm); padding-bottom: calc(44px + var(--space-md)); }
-  .home .hero .hero-cue { bottom: var(--space-xs); }
-  .home .hero .hero-stack, .home .hero .hero-aside { gap: var(--space-md); }
-  .home .hero .hero-stack .hero-id { margin-top: var(--space-2xs); }
-}
 /* ---------- Contribution graph (ContributionGraph) ----------
    From the earlier home page: 26 weeks by 7 days, amber in four steps over
    the rule colour, a cell grows and names its day under the pointer. */
 .hero-graph { max-width: 100%; }
-/* A card lifted off the hero like the terminal and the showcase: the hard
-   amber stamp under a soft float on every side. */
+/* A flat hairline panel (2026-12-04, Lucas, after a critique): only the home
+   showcase and the primary button keep the amber stamp and the float. */
 .contrib-wrap {
   padding: var(--space-lg);
-  margin-bottom: 8px;
-  border: var(--rule-hair) solid var(--color-rule-2);
+  border: var(--rule-hair) solid var(--color-rule);
   border-radius: var(--radius-card);
-  background: var(--color-paper);
-  box-shadow: 0 8px 0 var(--color-stamp), var(--shadow-float);
+  background: var(--color-paper-2);
   /* As on the earlier home page: the figures on the left, the graph beside them. */
   display: grid;
   grid-template-columns: auto minmax(0, 387px);
@@ -139,7 +45,6 @@
   gap: var(--space-xl);
 }
 .contrib-wrap .contrib { width: 387px; max-width: 100%; }
-[data-theme="dark"] .contrib-wrap { background: var(--color-paper-2); }
 .contrib {
   display: grid;
   grid-template-columns: repeat(26, minmax(0, 1fr));
@@ -215,32 +120,13 @@
 @keyframes contrib-late { to { opacity: 1; } }
 .contrib-stat dt { font-size: var(--text-xs); color: var(--color-muted); }
 
-/* A chevron at the foot of the first screen, nudging down. */
-.hero-cue {
-  position: absolute;
-  left: 50%; bottom: var(--space-lg);
-  display: grid; place-items: center;
-  width: 44px; height: 44px;
-  margin-left: -22px;
-  border-radius: 50%;
-  color: var(--color-muted);
-  transition: color var(--dur-short) var(--ease-out);
-}
-.hero-cue svg { transform: rotate(90deg); animation: cue-nudge 2.4s var(--ease-in-out) infinite; }
-.hero-cue:hover { color: var(--color-ink); }
-.hero-cue:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
-@keyframes cue-nudge {
-  0%, 60%, 100% { transform: rotate(90deg) translateX(0); }
-  30% { transform: rotate(90deg) translateX(6px); }
-}
-@media (prefers-reduced-motion: reduce) { .hero-cue svg { animation: none; } }
-
 /* ---------- Bands: hero, showcase, path ----------
    Each section is its own full-width band, with a hairline at every seam.
    Drawn past the container with a shadow and a clip, never a 100vw width. */
 .featured {
   position: relative;
-  padding-block: var(--space-3xl);
+  /* A short top, so the showcase starts close under the hero (2026-12-04). */
+  padding-block: var(--space-xl) var(--space-3xl);
   background: var(--color-paper-2);
   box-shadow: 0 0 0 100vmax var(--color-paper-2);
   clip-path: inset(0 -100vmax);
@@ -257,7 +143,7 @@
 /* The cue lands with the band's top edge just under the sticky row of links. */
 .featured { scroll-margin-top: calc(var(--sticky-h) - var(--space-3xl)); }
 /* Set like the timeline's head: same size, same gap to its panel. */
-.featured .featured-head { margin-bottom: var(--space-xl); max-width: none; }
+.featured .featured-head { margin-bottom: var(--space-lg); max-width: none; }
 [data-theme="dark"] .featured { background: var(--color-paper-3); box-shadow: 0 0 0 100vmax var(--color-paper-3); }
 
 .hero-id {
@@ -321,7 +207,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--space-xl);
+  gap: var(--space-lg);
   text-align: center;
 }
 /* The slogan's underline hangs below it, so the name row sits a step further off. */
@@ -333,7 +219,31 @@
   letter-spacing: -0.02em;
   text-wrap: nowrap;
 }
-.hero-aside { display: flex; flex-direction: column; align-items: center; gap: var(--space-xl); }
+.hero-aside { display: flex; flex-direction: column; align-items: center; gap: var(--space-lg); }
+/* The graph and the sentence with its action share one row on wide screens
+   (2026-12-04), centred as a pair, to keep the hero short. */
+.hero-lower { display: flex; flex-direction: column; align-items: center; gap: var(--space-lg); }
+@media (min-width: 64rem) {
+  .hero-lower { flex-direction: row; justify-content: center; gap: var(--space-2xl); }
+  .hero-lower .hero-graph { flex: none; }
+  .hero-lower .hero-aside { align-items: flex-start; text-align: left; }
+}
+
+/* Phones only (shown at the narrow breakpoint below): the four apps as a row
+   of icons and names, so real work is in the first screen. */
+.hero-work { display: none; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-xs); width: 100%; }
+.hero-work-item {
+  display: grid; justify-items: center; gap: var(--space-xs);
+  padding: var(--space-xs) 0;
+  min-height: 44px;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-xs);
+  color: var(--color-ink-2);
+  transition: color var(--dur-short) var(--ease-out);
+}
+.hero-work-item .proj-thumb.prow-thumb { width: 48px; }
+.hero-work-item:hover { color: var(--color-ink); }
+.hero-work-name { min-width: 0; overflow-wrap: anywhere; }
 .hero-sub { font-size: var(--text-lead); line-height: 1.5; color: var(--color-ink-2); max-width: 52ch; }
 
 /* ---------- Featured apps (FeaturedShowcase) ----------
@@ -370,29 +280,21 @@
   transition: opacity var(--dur-long) var(--ease-out), transform calc(var(--dur-long) * 2) var(--ease-out);
 }
 .showcase-still.is-on { opacity: 1; transform: none; }
-.showcase-poster {
-  display: flex; align-items: center; justify-content: center;
-  background:
-    radial-gradient(ellipse 60% 70% at 50% 40%, var(--color-wash), transparent 70%),
-    var(--color-paper-3);
+/* A project with no screenshot: its "why", set on the plain stage. The type
+   scales with the stage's own width so the longest still fits at 16:10. */
+.showcase-stage { container-type: inline-size; }
+.showcase-why {
+  display: flex; align-items: center;
+  padding: var(--space-lg) var(--space-xl);
+  background: var(--color-paper-3);
 }
-.showcase-poster .showcase-poster-icon {
-  width: 28%; aspect-ratio: 1;
-  display: flex; align-items: center; justify-content: center;
-  border: var(--rule-hair) solid var(--color-rule-2);
-  border-radius: 22%;
-  background: var(--color-paper-2);
-  color: var(--color-ink);
-  font-size: var(--text-3xl);
-  font-weight: 500;
-  overflow: hidden;
-  transform: translateY(var(--move-s)) scale(0.94);
-  transition: transform calc(var(--dur-long) * 1.5) var(--ease-out);
+.showcase-why-text {
+  max-width: 52ch;
+  font-size: clamp(0.875rem, 2.5cqi, 1.25rem);
+  line-height: 1.5;
+  color: var(--color-ink-2);
 }
-.showcase-poster.is-on .showcase-poster-icon { transform: none; }
-.showcase-poster .icon-mark--img { background: none; border: 0; }
-.showcase-poster .icon-mark--tile { background: var(--color-tile); border-color: var(--color-rule); }
-.showcase-poster .icon-mark--tile .proj-icon-img { padding: 14%; object-fit: contain; }
+.showcase-why-text em { color: var(--color-ink); font-style: normal; font-weight: 600; }
 
 .showcase-shot figcaption { padding: var(--space-md) var(--space-lg); min-height: 72px; display: flex; align-items: center; }
 .featured-foot, .showcase-shot figcaption { box-sizing: border-box; }
@@ -565,11 +467,11 @@ a.now-strip:hover { border-color: var(--color-rule-2); }
 .path-h { font-size: var(--text-section); max-width: 16ch; }
 .career-panels {
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  border-color: var(--color-rule-2);
-  background: var(--color-rule-2);
-  box-shadow: 0 10px 0 var(--color-stamp), var(--shadow-float);
+  /* Flat hairline panel, no stamp and no float (2026-12-04). */
+  border-color: var(--color-rule);
+  background: var(--color-rule);
 }
-.career-panels > * { background: var(--color-paper); }
+.career-panels > * { background: var(--color-paper-2); }
 
 /* The list: each role pinned to the spine at its date. */
 .career-list {
@@ -649,9 +551,6 @@ a.now-strip:hover { border-color: var(--color-rule-2); }
   display: flex; flex-direction: column; justify-content: center;
   min-height: 340px;
   padding: var(--space-2xl) var(--space-2xl) var(--space-3xl);
-  background:
-    radial-gradient(ellipse 70% 80% at 85% 10%, color-mix(in oklab, var(--color-wash) 55%, transparent), transparent 70%),
-    var(--color-paper);
 }
 .career-cards { display: grid; }
 .career-card {
@@ -689,13 +588,7 @@ a.now-strip:hover { border-color: var(--color-rule-2); }
   position: absolute; right: var(--space-2xl); bottom: var(--space-lg);
   color: var(--color-muted);
 }
-[data-theme="dark"] .career-panels > * { background: var(--color-paper-2); }
-[data-theme="dark"] .career-row::before { background: var(--color-paper-2); }
-[data-theme="dark"] .career-stage {
-  background:
-    radial-gradient(ellipse 70% 80% at 85% 10%, color-mix(in oklab, var(--color-wash) 55%, transparent), transparent 70%),
-    var(--color-paper-2);
-}
+.career-row::before { background: var(--color-paper-2); }
 @media (prefers-reduced-motion: reduce) {
   .career-progress { display: none; }
 }
@@ -733,7 +626,9 @@ a.now-strip:hover { border-color: var(--color-rule-2); }
   .career-count { right: var(--space-lg); }
 }
 @media (max-width: 44rem) {
-  .home .hero { padding-block: var(--space-xl) var(--space-3xl); }
+  .home .hero { padding-block: var(--space-md) var(--space-lg); }
+  .hero-work { display: grid; }
+  .showcase-why { padding: var(--space-md); }
   .now-strip { grid-template-columns: minmax(0, 1fr); gap: var(--space-xs); }
   .career-pick { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs); }
   .closing { flex-direction: column; align-items: flex-start; }

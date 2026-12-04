@@ -50,7 +50,7 @@
             Your message
             <textarea v-model="form.message" name="message" required placeholder="Tell me what's on your mind…" />
           </label>
-          <NuxtTurnstile v-if="spamCheckReady" ref="turnstile" v-model="token" />
+          <NuxtTurnstile v-if="spamCheckReady" ref="turnstile" v-model="token" :class="['form-turnstile', { 'is-asking': checkAsks }]" :options="turnstileOptions" />
           <p v-else class="form-unavailable">
             The form is off while its spam check is being reconfigured. Email me at
             <a href="mailto:support@codertheory.dev">support@codertheory.dev</a> and it reaches the same inbox.
@@ -115,6 +115,14 @@
     const initialTopic = isRole.value ? ROLE_TOPIC : isAndroid.value ? ANDROID_TOPIC : ''
     const form = reactive({name: '', email: '', topic: initialTopic, message: ''})
     const token = ref('')
+    // Interaction-only: the widget stays out of the layout unless Cloudflare
+    // needs the visitor to do something, which is when it takes its space.
+    const checkAsks = ref(false)
+    const turnstileOptions = {
+        'appearance': 'interaction-only',
+        'before-interactive-callback': () => { checkAsks.value = true },
+        'after-interactive-callback': () => { checkAsks.value = false }
+    }
     const turnstile = ref<{reset: () => void}>()
     const status = ref<'idle' | 'sending' | 'sent' | 'error'>('idle')
     const error = ref('')

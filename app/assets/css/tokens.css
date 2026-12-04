@@ -103,7 +103,6 @@
   --color-hero-end: oklch(18% 0.012 250);
   --color-hero-glow: oklch(40% 0.08 75 / 0.45);
   --color-hero-glow-2: oklch(34% 0.07 45 / 0.4);
-  --color-hero-star: oklch(95% 0.04 85 / 0.8);
   --color-code-bg: oklch(13.5% 0.007 250);
   --color-code-inline: oklch(25% 0.01 250);
 }

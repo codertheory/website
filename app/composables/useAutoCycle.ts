@@ -9,23 +9,26 @@ type Options = {
     focusSelector?: string
 }
 
-// The active item of a list that moves on by itself: the next one every
+// The active item of a list that can move on by itself: the next one every
 // `interval` while nobody hovers or focuses inside `root`, it is on screen and
 // the tab is visible; hover, focus and the up and down arrows pick one by hand.
-// Off under reduced motion. `run` changes with every turn, to re-key a
+// It never starts on load (2026-12-04): the first hover, focus or arrow key in
+// `root` is what switches it on. Off under reduced motion. `run` changes with every turn, to re-key a
 // progress line so it starts over. Used by the home showcase and timeline.
 export function useAutoCycle(root: Ref<HTMLElement | undefined>, count: MaybeRefOrGetter<number>, options: Options = {}) {
     const interval = options.interval ?? 6000
     const active = ref(toValue(options.start) ?? 0)
     const run = ref(0)
     const held = ref(false)
+    // Set by the first interaction with the panel; until then nothing advances.
+    const engaged = ref(false)
     const inView = ref(false)
     const pageVisible = ref(true)
     const reduced = ref(false)
 
     const pick = (i: number) => { active.value = i }
 
-    const playing = computed(() => !reduced.value && !held.value && inView.value && pageVisible.value && toValue(count) > 1)
+    const playing = computed(() => engaged.value && !reduced.value && !held.value && inView.value && pageVisible.value && toValue(count) > 1)
     let timer: ReturnType<typeof setInterval> | undefined
     watch(playing, (on) => {
         clearInterval(timer)
@@ -37,7 +40,10 @@ export function useAutoCycle(root: Ref<HTMLElement | undefined>, count: MaybeRef
         }, interval)
     })
 
-    const hold = (on: boolean) => { held.value = on }
+    const hold = (on: boolean) => {
+        held.value = on
+        if (on) engaged.value = true
+    }
     const onFocusOut = (e: FocusEvent) => {
         if (!root.value?.contains(e.relatedTarget as Node | null)) held.value = root.value?.matches(':hover') ?? false
     }
@@ -45,6 +51,7 @@ export function useAutoCycle(root: Ref<HTMLElement | undefined>, count: MaybeRef
     const onKey = (e: KeyboardEvent) => {
         if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return
         e.preventDefault()
+        engaged.value = true
         const n = toValue(count)
         const next = (active.value + (e.key === 'ArrowDown' ? 1 : n - 1)) % n
         pick(next)
