@@ -46,7 +46,7 @@ p { margin: 0; text-wrap: pretty; }
    the small grey label-like paragraphs opt back out. :where() keeps this
    at zero specificity, so .measured, time and code still win. */
 :where(p, .prose li, .project-writeup li, .about-bio li, .detail-features li, blockquote) { font-family: var(--font-prose); }
-.prow-meta, .prow-stack, .doc-updated, .doc-toc-title, .uses-meta, .contact-sent-h, .career-count { font-family: var(--font-body); }
+.prow-meta, .prow-stack, .doc-updated, .doc-toc-title, .uses-meta, .contact-sent-h, .career-count, .contrib-note, .showcase-more { font-family: var(--font-body); }
 
 /* What a system wrote: dates, versions, domains, code. Never a label. */
 .measured, time, code, kbd, samp {

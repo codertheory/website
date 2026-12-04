@@ -67,7 +67,7 @@
 }
 .detail-ctas { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-lg); }
 
-/* One column in reading order: project, facts, screenshots, story, features, writeup. */
+/* One column in reading order: project, motive, facts, screenshots, features, writeup. */
 .detail-body { padding-bottom: var(--space-3xl); }
 .detail-grid {
   display: grid;
@@ -86,7 +86,7 @@
 .detail-facts { grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
 .detail-facts .fact { padding: var(--space-md) var(--space-lg); }
 .fact-h {
-  max-width: none; margin: 0 0 var(--space-xs);
+  display: block; max-width: none; margin: 0 0 var(--space-xs);
   font-size: var(--text-sm); font-weight: 500; letter-spacing: 0; line-height: 1.3;
   color: var(--color-muted);
 }

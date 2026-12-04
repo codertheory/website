@@ -19,32 +19,37 @@
           />
         </div>
 
-        <div>
-          <div class="about-bio">
-            <ContentRenderer :value="doc" />
-          </div>
+        <!-- The grid places these two to a row (2026-12-04): the portrait beside
+             the bio, each heading beside its list, so neither column runs far
+             past the other. Reading order is unchanged. -->
+        <div class="about-bio">
+          <ContentRenderer :value="doc" />
+        </div>
 
+        <div class="about-head">
           <h2 class="about-meta">{{ doc.timelineHeading }}</h2>
           <p class="about-meta-sub">{{ doc.timelineSub }}</p>
-          <ul class="timeline">
-            <li v-for="(t, i) in timeline" :key="i">
-              <div class="when">{{ t.when }}</div>
-              <div class="what">{{ t.what }}</div>
-              <div class="where">{{ t.where }}</div>
-            </li>
-          </ul>
+        </div>
+        <ul class="timeline">
+          <li v-for="(t, i) in timeline" :key="i">
+            <div class="when">{{ t.when }}</div>
+            <div class="what">{{ t.what }}</div>
+            <div class="where">{{ t.where }}</div>
+          </li>
+        </ul>
 
+        <div class="about-head">
           <h2 class="about-meta">{{ doc.skillsHeading }}</h2>
           <p class="about-meta-sub">{{ doc.skillsSub }}</p>
-          <div class="skills">
-            <span v-for="s in doc.skills" :key="s" class="chip"><TechIcon :name="s" />{{ s }}</span>
-          </div>
+        </div>
+        <div class="skills">
+          <span v-for="s in doc.skills" :key="s" class="chip"><TechIcon :name="s" />{{ s }}</span>
+        </div>
 
-          <div class="about-cta">
-            <NuxtLink class="btn btn--primary" to="/contact">
-              {{ doc.ctaLabel }} <ArrowRight />
-            </NuxtLink>
-          </div>
+        <div class="about-cta">
+          <NuxtLink class="btn btn--primary" to="/contact">
+            {{ doc.ctaLabel }} <ArrowRight />
+          </NuxtLink>
         </div>
       </div>
     </section>

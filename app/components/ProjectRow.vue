@@ -23,7 +23,7 @@
         <span class="icon-list">
           <span v-for="pl in (project.platforms || [])" :key="pl" class="icon-item"><TechIcon :name="pl" />{{ pl }}</span>
         </span>
-        <a v-for="l in external" :key="l.href" class="prow-ext" :href="l.href" target="_blank" rel="noopener">
+        <a v-for="l in shownLinks" :key="l.href" class="prow-ext" :href="l.href" target="_blank" rel="noopener">
           <TechIcon :icon="linkIcon(l)" /> {{ l.label }} <ExternalIcon />
         </a>
       </p>
@@ -64,13 +64,13 @@
         compact?: boolean
         showStack?: boolean
         showYear?: boolean
+        // One link shows (the store listing, else the site); the caller keeps
+        // the rest for the row's open state (the home showcase).
+        primaryOnly?: boolean
         heading?: 'h2' | 'h3'
-    }>(), { compact: false, showStack: false, showYear: false, heading: 'h2' })
+    }>(), { compact: false, showStack: false, showYear: false, primaryOnly: false, heading: 'h2' })
 
-    const year = computed(() => {
-        const y = new Date(props.project.date || '').getUTCFullYear()
-        return Number.isNaN(y) ? '' : String(y)
-    })
+    const year = computed(() => projectYear(props.project))
 
     const slug = computed(() => (props.project.path || '').split('/').filter(Boolean).pop() || '')
 
@@ -82,14 +82,10 @@
 
     // The whole row opens the project page. The links that leave the site (play
     // it, get it) sit on top as their own targets, so someone who came for the
-    // product does not need the detail page to find the door: the project's
-    // site, then every store listing that is a real address (a closed beta that
-    // points at a page here is left to the project page).
-    const isWeb = (href: string) => /^https?:\/\//.test(href)
-    const external = computed(() => {
-        const links = props.project.links || []
-        const site = links.find(l => l.kind === 'site' && isWeb(l.href))
-        const stores = links.filter(l => l.kind === 'store' && isWeb(l.href))
-        return [...(site ? [site] : []), ...stores]
+    // product does not need the detail page to find the door (utils/projectLinks).
+    const shownLinks = computed(() => {
+        if (!props.primaryOnly) return externalLinks(props.project)
+        const { primary } = splitLinks(props.project)
+        return primary ? [primary] : []
     })
 </script>

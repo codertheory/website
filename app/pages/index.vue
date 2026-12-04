@@ -1,7 +1,7 @@
 <template>
   <div class="page home">
-    <!-- Hero: the line, who he is, the door to the work. It stops short of the
-         fold (2026-12-04) so the top of the showcase below shows on load. -->
+    <!-- Hero: the line, who he is, the bio and the door to the work. It stops
+         short of the fold (2026-12-04) so the top of the showcase shows on load. -->
     <section class="hero wrap" aria-labelledby="hero-title">
       <!-- One column, top to bottom: the line, who he is, what he does, the door. -->
       <div class="hero-stack">
@@ -29,18 +29,11 @@
             <span class="hero-work-name">{{ p.title }}</span>
           </NuxtLink>
         </nav>
-        <!-- Side by side from tablet up, so the hero is short enough for the
-             showcase to show under it; stacked on phones. -->
-        <div class="hero-lower">
-          <div class="hero-graph">
-            <ContributionGraph />
-          </div>
-          <div class="hero-aside">
-            <p class="hero-sub">
-              I'm a self-taught full-stack developer in Edmonton. Over 7 years of Python on the back and Vue or React on the front, and lately a lot of Kotlin and Swift for my own apps.
-            </p>
-            <NuxtLink class="btn btn--primary" to="/projects">See what I've built</NuxtLink>
-          </div>
+        <div class="hero-aside">
+          <p class="hero-sub">
+            I'm a self-taught full-stack developer in Edmonton. Over 7 years of Python on the back and Vue or React on the front, and lately a lot of Kotlin and Swift for my own apps.
+          </p>
+          <NuxtLink class="btn btn--primary" to="/projects">See what I've built</NuxtLink>
         </div>
       </div>
     </section>
@@ -71,6 +64,14 @@
             </template>
           </ClientOnly>
         </component>
+      </div>
+    </section>
+
+    <!-- The graph sits on the plain page under the showcase (2026-12-04), a flat
+         panel of its own, not part of the hero. No heading: the figures name it. -->
+    <section class="wrap graph">
+      <div class="graph-body">
+        <ContributionGraph />
       </div>
     </section>
 

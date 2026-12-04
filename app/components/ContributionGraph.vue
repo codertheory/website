@@ -1,18 +1,22 @@
 <template>
   <!-- The GitHub contribution graph from the earlier home page: 26 weeks as
        columns, days as rows, amber in four steps. A tip names each day. -->
-  <div class="contrib-wrap">
-    <div class="contrib" role="img" :aria-label="label">
-      <span
-        v-for="(c, i) in cells"
-        :key="i"
-        class="contrib-cell"
-        :style="{ '--col': i % WEEKS }"
-        :data-tip="tipFor(c) || undefined"
-        aria-hidden="true"
-      >
-        <span :class="['contrib-dot', c.level > 0 ? `l${c.level}` : '']" />
-      </span>
+  <div ref="root" class="contrib-wrap">
+    <div class="contrib-graph">
+      <div class="contrib" role="img" :aria-label="label">
+        <span
+          v-for="(c, i) in cells"
+          :key="i"
+          class="contrib-cell"
+          :style="{ '--col': i % WEEKS }"
+          :data-tip="tipFor(c) || undefined"
+          aria-hidden="true"
+        >
+          <span :class="['contrib-dot', c.level > 0 ? `l${c.level}` : '']" />
+        </span>
+      </div>
+      <!-- The squares cannot be split into public and private; the headline can. -->
+      <p class="contrib-note">Squares include private repos.</p>
     </div>
     <!-- The three figures that sat beside the graph, worded as before. -->
     <dl class="contrib-stats">
@@ -27,7 +31,7 @@
     import githubFixture from '~/data/github.json'
 
     type Cell = { date: string | null, count: number, level: number }
-    type Stats = { contributions?: number, commits: number, reposTouched: number, pullRequests: number, heatmap: Array<Cell | number> }
+    type Stats = { contributions?: number, restricted?: number, commits: number, reposTouched: number, pullRequests: number, heatmap: Array<Cell | number> }
     type Envelope = { key: string, generatedAt: string, data: Stats }
 
     const WEEKS = 26
@@ -61,17 +65,20 @@
                 rows[d]!.push({ date: day.toISOString().slice(0, 10), count, level })
             }
         }
-        return { contributions: total, commits: total, reposTouched: 6, pullRequests: 14, heatmap: rows.flat() }
+        return { contributions: total, restricted: Math.floor(total / 2), commits: total, reposTouched: 6, pullRequests: 14, heatmap: rows.flat() }
     }
 
     const stats = computed<Stats>(() => import.meta.dev ? mock() : (data.value?.data ?? fixture))
     const cells = computed<Cell[]>(() =>
         stats.value.heatmap.map(c => typeof c === 'number' ? { date: null, count: 0, level: c } : c)
     )
-    const total = computed(() => stats.value.contributions ?? stats.value.commits)
+    // The headline counts public activity only: the calendar total less what
+    // GitHub holds back as private (decided 2026-12-04). The squares cannot be
+    // split that way, hence the note under them.
+    const total = computed(() => Math.max(0, (stats.value.contributions ?? stats.value.commits) - (stats.value.restricted ?? 0)))
     const label = computed(() => `GitHub contributions, last six months: ${total.value}`)
 
-    // ---- The figures count up from zero once the card has risen in. The
+    // ---- The figures count up from zero once the card is on screen. The
     // server renders the real numbers, so they read without script; under
     // reduced motion they never move.
     const figures = computed(() => [total.value, stats.value.reposTouched, stats.value.pullRequests])
@@ -83,13 +90,12 @@
     // Each figure holds its final width, so its label never slides as it counts.
     const width = (i: number) => ({ minWidth: `${String(figures.value[i] ?? '').length}ch` })
     const COUNT_MS = 1200
+    const root = ref<HTMLElement>()
     let frame = 0
-    onMounted(() => {
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { live.value = true; return }
-        const css = getComputedStyle(document.documentElement)
-        const ms = (name: string) => parseFloat(css.getPropertyValue(name)) || 0
-        // The card's entrance (motion.css): index 4 of the stagger, then its rise.
-        const delay = 4 * ms('--stagger') + ms('--dur-long')
+    let io: IntersectionObserver | undefined
+    const startCount = () => {
+        // The card's own scroll reveal (motion.css) lands first.
+        const delay = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--dur-long')) || 0
         const target = figures.value
         counting.value = target.map(() => 0)
         live.value = true
@@ -103,8 +109,18 @@
             else counting.value = null
         }
         frame = requestAnimationFrame(step)
+    }
+    onMounted(() => {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { live.value = true; return }
+        // The card sits below the first screen, so the count waits until it shows.
+        io = new IntersectionObserver(([entry]) => {
+            if (!entry?.isIntersecting) return
+            io?.disconnect()
+            startCount()
+        }, { threshold: 0.5 })
+        if (root.value) io.observe(root.value)
     })
-    onBeforeUnmount(() => cancelAnimationFrame(frame))
+    onBeforeUnmount(() => { io?.disconnect(); cancelAnimationFrame(frame) })
 
     const tipDate = new Intl.DateTimeFormat('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
     const tipFor = (c: Cell) => {

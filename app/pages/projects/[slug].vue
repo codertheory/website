@@ -36,46 +36,8 @@
           </div>
         </header>
 
-        <aside class="panels detail-facts" aria-label="At a glance">
-          <h2 class="visually-hidden">At a glance</h2>
-          <div class="fact">
-            <h3 class="fact-h">platform</h3>
-            <span class="icon-list"><span v-for="pl in (project.platforms || [])" :key="pl" class="icon-item"><TechIcon :name="pl" />{{ pl }}</span></span>
-          </div>
-          <div class="fact">
-            <h3 class="fact-h">started</h3>
-            <span class="measured fact-date">{{ project.started }}</span>
-          </div>
-
-          <div class="fact">
-            <h3 class="fact-h">Stack</h3>
-            <div class="stack-chips">
-              <span v-for="s in (project.stack || [])" :key="s" class="chip"><TechIcon :name="s" />{{ s }}</span>
-            </div>
-          </div>
-
-          <div v-if="sideLinks.length" class="fact">
-            <h3 class="fact-h">Links</h3>
-            <div class="detail-links">
-              <NuxtLink v-for="(l, i) in sideLinks" :key="i" :to="l.href" :target="isExternal(l.href) ? '_blank' : undefined">
-                <span class="icon-item"><TechIcon :icon="linkIcon(l)" />{{ l.label }}</span>
-                <ExternalIcon v-if="isExternal(l.href)" />
-              </NuxtLink>
-            </div>
-          </div>
-        </aside>
-
-        <!-- Real evidence leads: screenshots when a project has them. Without
-             any, the page goes straight to the writing. -->
-        <div v-if="project.screenshots?.length" class="detail-shots">
-          <div class="shots-strip">
-            <figure v-for="(shot, i) in project.screenshots" :key="i" class="shot">
-              <NuxtImg :src="shot.src" :alt="shot.alt || `${project.title} screenshot ${i + 1}`" width="1600" height="1000" loading="lazy" />
-              <figcaption v-if="shot.alt">{{ shot.alt }}</figcaption>
-            </figure>
-          </div>
-        </div>
-
+        <!-- Order (2026-12-04): the motive first, then the facts, the
+             screenshots and the features, then the long writeup. -->
         <div v-if="project.why" class="story-block">
           <h2 class="detail-h2">Why I built it</h2>
           <div class="body">
@@ -85,6 +47,46 @@
                 <template v-else>{{ seg.text }}</template>
               </template>
             </p>
+          </div>
+        </div>
+
+        <!-- The facts are labels, not headings: an h2 straight onto h3s with
+             no words between them left the outline wrong. -->
+        <aside class="panels detail-facts" aria-label="At a glance">
+          <div class="fact">
+            <span class="fact-h">platform</span>
+            <span class="icon-list"><span v-for="pl in (project.platforms || [])" :key="pl" class="icon-item"><TechIcon :name="pl" />{{ pl }}</span></span>
+          </div>
+          <div class="fact">
+            <span class="fact-h">started</span>
+            <span class="measured fact-date">{{ project.started }}</span>
+          </div>
+
+          <div class="fact">
+            <span class="fact-h">Stack</span>
+            <div class="stack-chips">
+              <span v-for="s in (project.stack || [])" :key="s" class="chip"><TechIcon :name="s" />{{ s }}</span>
+            </div>
+          </div>
+
+          <div v-if="sideLinks.length" class="fact">
+            <span class="fact-h">Links</span>
+            <div class="detail-links">
+              <NuxtLink v-for="(l, i) in sideLinks" :key="i" :to="l.href" :target="isExternal(l.href) ? '_blank' : undefined">
+                <span class="icon-item"><TechIcon :icon="linkIcon(l)" />{{ l.label }}</span>
+                <ExternalIcon v-if="isExternal(l.href)" />
+              </NuxtLink>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Real evidence next to the features: screenshots when a project has them. -->
+        <div v-if="project.screenshots?.length" class="detail-shots">
+          <div class="shots-strip">
+            <figure v-for="(shot, i) in project.screenshots" :key="i" class="shot">
+              <NuxtImg :src="shot.src" :alt="shot.alt || `${project.title} screenshot ${i + 1}`" width="1600" height="1000" loading="lazy" />
+              <figcaption v-if="shot.alt">{{ shot.alt }}</figcaption>
+            </figure>
           </div>
         </div>
 

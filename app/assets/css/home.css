@@ -30,9 +30,12 @@
 /* ---------- Contribution graph (ContributionGraph) ----------
    From the earlier home page: 26 weeks by 7 days, amber in four steps over
    the rule colour, a cell grows and names its day under the pointer. */
-.hero-graph { max-width: 100%; }
 /* A flat hairline panel (2026-12-04, Lucas, after a critique): only the home
-   showcase and the primary button keep the amber stamp and the float. */
+   showcase and the primary button keep the amber stamp and the float. Since
+   2026-12-04 it sits under the showcase on the plain page, not in the hero. */
+.graph { padding-block: var(--space-3xl) 0; }
+.graph-body { display: flex; justify-content: center; }
+.graph-body .contrib-wrap { max-width: 100%; }
 .contrib-wrap {
   padding: var(--space-lg);
   border: var(--rule-hair) solid var(--color-rule);
@@ -45,6 +48,8 @@
   gap: var(--space-xl);
 }
 .contrib-wrap .contrib { width: 387px; max-width: 100%; }
+.contrib-graph { display: grid; gap: var(--space-xs); min-width: 0; }
+.contrib-note { margin: 0; font-size: var(--text-xs); line-height: 1.4; color: var(--color-muted); }
 .contrib {
   display: grid;
   grid-template-columns: repeat(26, minmax(0, 1fr));
@@ -81,14 +86,14 @@
 }
 .contrib-cell[data-tip]:hover::after { opacity: 1; transform: translate(-50%, 0); }
 [data-theme="dark"] .contrib-dot.l4 { background: var(--color-accent); }
-/* On load the days with work fill in week by week, left to right, once the
-   card has risen in (motion.css: index 4 of the stagger, then its rise). */
-.home .contrib-dot:is(.l1, .l2, .l3, .l4) {
+/* When the card scrolls into view the days with work fill in week by week,
+   left to right, once it has faded up (plugins/reveal.client.ts adds is-in). */
+.graph-body.is-in .contrib-dot:is(.l1, .l2, .l3, .l4) {
   animation: contrib-fill var(--dur-long) var(--ease-out) backwards;
-  animation-delay: calc(4 * var(--stagger) + var(--dur-long) + var(--col, 0) * 28ms);
+  animation-delay: calc(var(--dur-long) + var(--col, 0) * 28ms);
 }
 @keyframes contrib-fill { from { opacity: 0; transform: scale(0.3); } }
-@media (prefers-reduced-motion: reduce) { .home .contrib-dot:is(.l1, .l2, .l3, .l4) { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .graph-body.is-in .contrib-dot:is(.l1, .l2, .l3, .l4) { animation: none; } }
 /* The figures under the graph: the number large, its label under it. */
 .contrib-stats {
   order: -1;
@@ -219,15 +224,8 @@
   letter-spacing: -0.02em;
   text-wrap: nowrap;
 }
+/* The bio and the one action (2026-12-04: the graph left the hero). */
 .hero-aside { display: flex; flex-direction: column; align-items: center; gap: var(--space-lg); }
-/* The graph and the sentence with its action share one row on wide screens
-   (2026-12-04), centred as a pair, to keep the hero short. */
-.hero-lower { display: flex; flex-direction: column; align-items: center; gap: var(--space-lg); }
-@media (min-width: 64rem) {
-  .hero-lower { flex-direction: row; justify-content: center; gap: var(--space-2xl); }
-  .hero-lower .hero-graph { flex: none; }
-  .hero-lower .hero-aside { align-items: flex-start; text-align: left; }
-}
 
 /* Phones only (shown at the narrow breakpoint below): the four apps as a row
    of icons and names, so real work is in the first screen. */
@@ -360,24 +358,38 @@
   grid-template-rows: 0fr;
   transition: grid-template-rows var(--dur-long) var(--ease-out);
 }
-.showcase-sum > p {
+.showcase-sum-in {
   overflow: hidden;
   min-height: 0;
-  max-width: 44ch;
-  font-size: var(--text-sm);
-  line-height: 1.5;
-  color: var(--color-muted);
   opacity: 0;
   transform: translateY(calc(-1 * var(--space-2xs)));
   transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
 }
+.showcase-sum-in > p {
+  margin: 0;
+  max-width: 44ch;
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  color: var(--color-muted);
+}
+/* What the row left out by default: its year, then its other links. Hidden
+   (so out of the tab order) until the row is open; a link in it takes focus
+   after the row's own, which is what opens the row for the keyboard. */
+.showcase-sum-in > p.showcase-more {
+  display: flex; flex-wrap: wrap; align-items: center;
+  gap: 0 var(--space-md);
+  margin-top: var(--space-xs);
+  visibility: hidden;
+  transition: visibility 0s linear var(--dur-long);
+}
 .showcase-row.is-active .showcase-sum { grid-template-rows: 1fr; }
-.showcase-row.is-active .showcase-sum > p {
+.showcase-row.is-active .showcase-sum-in {
   padding-bottom: var(--space-md);
   opacity: 1;
   transform: none;
   transition-delay: var(--dur-micro);
 }
+.showcase-row.is-active .showcase-sum-in > p.showcase-more { visibility: visible; transition-delay: 0s; }
 .featured-foot {
   flex: none;
   display: flex; align-items: center; justify-content: flex-end;
@@ -610,7 +622,7 @@ a.now-strip:hover { border-color: var(--color-rule-2); }
   font-size: var(--text-display-s);
   font-weight: 500;
   letter-spacing: -0.02em;
-  line-height: 1.08;
+  line-height: 1.3;
   max-width: 24ch;
   text-wrap: balance;
 }
@@ -628,6 +640,8 @@ a.now-strip:hover { border-color: var(--color-rule-2); }
 @media (max-width: 44rem) {
   .home .hero { padding-block: var(--space-md) var(--space-lg); }
   .hero-work { display: grid; }
+  .graph { padding-top: var(--space-2xl); }
+  .graph-body .contrib-wrap { width: 100%; }
   .showcase-why { padding: var(--space-md); }
   .now-strip { grid-template-columns: minmax(0, 1fr); gap: var(--space-xs); }
   .career-pick { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs); }
