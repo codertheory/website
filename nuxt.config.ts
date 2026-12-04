@@ -79,7 +79,10 @@ export default defineNuxtConfig({
     },
 
     nitro: {
-        prerender: {routes: projectRoutes},
+        // Write about.html, not about/index.html: Cloudflare static assets
+        // redirect /about to /about/ for a folder index, which would point
+        // every canonical (no trailing slash) at a redirect.
+        prerender: {routes: projectRoutes, autoSubfolderIndex: false},
         experimental: {
             tasks: true
         },
