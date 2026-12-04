@@ -5,7 +5,11 @@ export const useTheme = () => {
 
   const apply = (value: Theme) => {
     document.documentElement.setAttribute('data-theme', value)
-    localStorage.setItem('theme', value)
+    try {
+      localStorage.setItem('theme', value)
+    } catch {
+      // Storage can be blocked (private mode, quota); the theme still applies for this visit.
+    }
   }
 
   const toggle = (event?: Event) => {

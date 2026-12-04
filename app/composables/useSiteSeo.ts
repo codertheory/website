@@ -35,12 +35,12 @@ export function useSiteSeo(options: SeoOptions | (() => SeoOptions) = {}) {
         return Number.isNaN(d.getTime()) ? undefined : d.toISOString()
     }
 
-    const fullUrl = computed(() => `${siteUrl}${route.path}`)
+    const fullUrl = computed(() => `${siteUrl}${route.path.length > 1 ? route.path.replace(/\/+$/, '') : route.path}`)
     const description = computed(() => opts.value.description || siteDescription)
     const pageTitle = computed(() => opts.value.title)
     const fullTitle = computed(() => {
         const t = pageTitle.value
-        return t ? `${t} · ${siteName}` : `${siteName} · software, writing, and ideas`
+        return t ? `${t} · ${siteName}` : `${siteName} · apps and writing by Lucas`
     })
     const ogImage = computed(() => {
         const img = opts.value.image || defaultOgImage

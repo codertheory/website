@@ -49,8 +49,10 @@
         throw createError({ statusCode: 404, statusMessage: 'Post not found', fatal: true })
     }
 
-    const { data: allPosts } = await useAsyncData('blog-all', () =>
-        queryCollection('news').order('date', 'DESC').all()
+    // Surround would stop at the ends, but "next up" wraps to the first post,
+    // so this stays a list, limited to the two fields the footer shows.
+    const { data: allPosts } = await useAsyncData('blog-nav', () =>
+        queryCollection('news').order('date', 'DESC').select('path', 'title').all()
     )
 
     const nextPost = computed(() => {
@@ -58,6 +60,11 @@
         if (list.length === 0) return null
         const idx = list.findIndex(p => p.path === post.value?.path)
         return list[(idx + 1) % list.length] || null
+    })
+
+    // Client-side navigation to a bad slug resolves to null after the first load.
+    watch(post, (p) => {
+        if (!p) showError(createError({ statusCode: 404, statusMessage: 'Post not found' }))
     })
 
     const config = useRuntimeConfig()

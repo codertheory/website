@@ -141,6 +141,11 @@
         throw createError({ statusCode: 404, statusMessage: 'Project not found', fatal: true })
     }
 
+    // Client-side navigation to a bad slug resolves to null after the first load.
+    watch(project, (p) => {
+        if (!p) showError(createError({ statusCode: 404, statusMessage: 'Project not found' }))
+    })
+
     const whySegments = computed(() => {
         const why = project.value?.why || ''
         return why.split('*').map((text, i) => ({ text, em: i % 2 === 1 }))
@@ -169,9 +174,9 @@
     // Same date-DESC order as the index, so prev/next match the order people
     // just browsed. Wraps at both ends, like the blog's "next up", so the
     // footer is never half-empty on the newest or oldest project.
-    const { data: allProjects } = await useAsyncData('projects-nav', () =>
-        queryCollection('projects').order('date', 'DESC').all()
-    )
+    // Surround would stop at the ends rather than wrap, so this reuses the shared
+    // select-limited list (already fetched by the index and home page).
+    const { data: allProjects } = await useProjectList()
 
     const neighbourAt = (offset: number) => computed(() => {
         const list = allProjects.value || []
@@ -218,13 +223,23 @@
             description: p?.tag,
             image: embedImage.value,
             imageAlt: p ? `${p.title}, ${p.tag}` : undefined,
-            type: 'article',
-            publishedTime: p?.date,
+            type: 'website',
             section: p?.type,
             tags: p?.platforms,
             author: config.public.siteAuthor as string
         }
     })
+
+    // schema.org applicationCategory takes a fixed list of values, not free text
+    // like "Mobile + Desktop". Chosen per project from what each one does; the
+    // platforms go in operatingSystem.
+    const APP_CATEGORIES: Record<string, string> = {
+        cresthold: 'LifestyleApplication',
+        iceteabot: 'CommunicationApplication',
+        mangasteen: 'EntertainmentApplication',
+        rolesmith: 'BusinessApplication',
+        shiritori: 'GameApplication'
+    }
 
     useHead(() => {
         const p = project.value
@@ -232,7 +247,9 @@
         const resolved = embedImage.value
         const image = resolved ? absoluteUrl(resolved) : `${siteUrl}${config.public.defaultOgImage as string}`
         const url = `${siteUrl}/projects/${route.params.slug}`
-        const sameAs = (p.links || []).map(l => l.href).filter(isExternal)
+        const isDownload = (href: string) => /\.(dmg|pkg|apk|exe|msi|zip)$/i.test(href.split('?')[0] || '')
+        const sameAs = (p.links || []).map(l => l.href).filter(h => isExternal(h) && !isDownload(h))
+        const downloadUrl = (p.links || []).map(l => l.href).find(h => isExternal(h) && isDownload(h))
         const ldJson = {
             '@context': 'https://schema.org',
             '@type': 'SoftwareApplication',
@@ -240,7 +257,7 @@
             description: p.tag,
             url,
             image,
-            applicationCategory: p.type,
+            applicationCategory: APP_CATEGORIES[String(route.params.slug)],
             operatingSystem: (p.platforms || []).join(', ') || undefined,
             datePublished: p.date,
             author: {
@@ -248,6 +265,7 @@
                 name: config.public.siteAuthor as string,
                 url: siteUrl
             },
+            ...(downloadUrl ? { downloadUrl } : {}),
             ...(sameAs.length ? { sameAs } : {})
         }
         // Discord renders this instead of the standard card when it can. The

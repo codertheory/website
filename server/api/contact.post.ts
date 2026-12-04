@@ -61,6 +61,11 @@ export default defineEventHandler(async (event) => {
         throw createError({ statusCode: 503, statusMessage: 'email delivery is not configured' })
     }
 
+    if (!contact.toEmail) {
+        console.error('[contact] NUXT_CONTACT_TO_EMAIL is not set, message not delivered')
+        throw createError({ statusCode: 503, statusMessage: 'email delivery is not configured' })
+    }
+
     try {
         await $fetch('https://api.resend.com/emails', {
             method: 'POST',

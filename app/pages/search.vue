@@ -61,11 +61,9 @@
 
     const slugOf = (path: string | undefined) => (path || '').split('/').filter(Boolean).pop() || ''
 
-    const { data: projects } = await useAsyncData('search-projects', () =>
-        queryCollection('projects').order('date', 'DESC').all()
-    )
+    const { data: projects } = await useProjectList()
     const { data: posts } = await useAsyncData('search-posts', () =>
-        queryCollection('news').order('date', 'DESC').all()
+        queryCollection('news').order('date', 'DESC').select('path', 'title', 'excerpt', 'cat').all()
     )
 
     // Built from frontmatter only. The markdown bodies would make matches better

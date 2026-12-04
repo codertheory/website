@@ -34,6 +34,7 @@
     const fixture = githubFixture as unknown as Stats
     const { data } = await useFetch<Envelope>('/api/stats/github', {
         key: 'stats-github',
+        lazy: true,
         default: () => ({ key: 'github', generatedAt: new Date(0).toISOString(), data: fixture })
     })
 

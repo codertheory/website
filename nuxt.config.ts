@@ -1,6 +1,12 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 import type { ThemeRegistrationRaw } from 'shiki'
+import { readdirSync } from 'node:fs'
 import { ALL_ICONS } from './app/data/icons'
+
+// One prerendered page per project file, so a new project needs no config change.
+const projectRoutes = readdirSync('./content/projects')
+    .filter(f => f.endsWith('.md'))
+    .map(f => `/projects/${f.slice(0, -3)}`)
 
 const codertheoryDark = {
     name: 'codertheory-dark',
@@ -37,15 +43,24 @@ export default defineNuxtConfig({
 
     // Rolesmith took over both of these projects, so old links land on it.
     routeRules: {
-        '/projects/job-pipeline': {redirect: {to: '/projects/rolesmith', statusCode: 301}},
-        '/projects/interview-helper': {redirect: {to: '/projects/rolesmith', statusCode: 301}}
+        '/projects/job-pipeline': {redirect: {to: '/projects/rolesmith', statusCode: 301}, prerender: false},
+        '/projects/interview-helper': {redirect: {to: '/projects/rolesmith', statusCode: 301}, prerender: false},
+        // Content-only pages, no live or time-dependent data: built once.
+        // The home page (age-dependent "now" strip), /contact, /search, /api
+        // and /blog (empty collection, so nothing to crawl) stay dynamic.
+        '/projects': {prerender: true},
+        '/about': {prerender: true},
+        '/now': {prerender: true},
+        '/uses': {prerender: true},
+        '/privacy': {prerender: true},
+        '/terms': {prerender: true}
     },
 
     runtimeConfig: {
         githubToken: '', // NUXT_GITHUB_TOKEN
         contact: {
             resendApiKey: '', // NUXT_CONTACT_RESEND_API_KEY
-            toEmail: 'lucascluk@icloud.com', // NUXT_CONTACT_TO_EMAIL
+            toEmail: '', // NUXT_CONTACT_TO_EMAIL (required in production; the contact form returns 503 without it)
             // Must be on a Resend-verified domain.
             fromEmail: 'contact@codertheory.dev' // NUXT_CONTACT_FROM_EMAIL
         },
@@ -64,6 +79,7 @@ export default defineNuxtConfig({
     },
 
     nitro: {
+        prerender: {routes: projectRoutes},
         experimental: {
             tasks: true
         },
@@ -149,6 +165,9 @@ export default defineNuxtConfig({
     },
 
     content: {
+        // Pinned to the D1 binding in wrangler.jsonc. Local dev keeps using
+        // Content's own sqlite file.
+        database: {type: 'd1', bindingName: 'DB'},
         build: {
             markdown: {
                 // Links to other sites in markdown open in a new tab, like the
