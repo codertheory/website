@@ -77,9 +77,7 @@
 
     const slugFromPath = (path: string | undefined) => (path || '').split('/').filter(Boolean).pop() || ''
 
-    const { data: projects } = await useAsyncData('home-projects', () =>
-        queryCollection('projects').order('date', 'DESC').all()
-    )
+    const { data: projects } = await useProjectList()
     const { data: now } = await useAsyncData('home-now', () =>
         queryCollection('now').first()
     )

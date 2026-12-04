@@ -202,6 +202,8 @@ npx wrangler secret put NUXT_GITHUB_TOKEN --config .output/server/wrangler.json
 
 This is what the cron task uses to authenticate against GitHub's GraphQL API.
 
+The contact form also needs `NUXT_CONTACT_TO_EMAIL` (the inbox it delivers to) and `NUXT_CONTACT_RESEND_API_KEY`. Without the first it returns a 503 and logs an error.
+
 ### Cloudflare config
 
 `wrangler.jsonc` at the repo root holds Cloudflare-specific config (worker name, KV bindings, cron triggers). Nitro reads this at build time and merges it with `main`/`assets`/`compatibility_*` into `.output/server/wrangler.json` — that's the file `wrangler deploy` actually consumes.

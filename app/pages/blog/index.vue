@@ -74,7 +74,8 @@
     }
 
     const { data: posts } = await useAsyncData('blog-index', () =>
-        queryCollection('news').order('date', 'DESC').all()
+        // `body` stays in the select because each row's reading time counts its words.
+        queryCollection('news').order('date', 'DESC').select('path', 'title', 'excerpt', 'cat', 'date', 'image', 'body').all()
     )
 
     const categories = computed<string[]>(() => {
@@ -95,8 +96,10 @@
     // of a picture. Only an actual image path counts now.
     const hasImage = (image: string | null | undefined) => !!image && /^(\/|https?:)/.test(image)
 
-    useSiteSeo({
+    // An empty index is a thin page; it returns to the index as soon as a post exists.
+    useSiteSeo(() => ({
         title: 'Blog',
-        description: 'Lucas writing about the things he builds and why he built them that way.'
-    })
+        description: 'Lucas writing about the things he builds and why he built them that way.',
+        noindex: (posts.value || []).length === 0
+    }))
 </script>

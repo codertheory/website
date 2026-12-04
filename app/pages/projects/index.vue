@@ -46,9 +46,7 @@
 <script setup lang="ts">
     import { FILTER_ICONS } from '~/data/icons'
 
-    const { data: projects } = await useAsyncData('projects-index', () =>
-        queryCollection('projects').order('date', 'DESC').all()
-    )
+    const { data: projects } = await useProjectList()
 
     const PLATFORM_FILTERS = ['All', 'iOS', 'Web', 'Desktop', 'CLI', 'Bot'] as const
 
@@ -65,9 +63,11 @@
     const router = useRouter()
     const fromQuery = (v: unknown) =>
         (typeof v === 'string' && platformFilters.value.includes(v) ? v : 'All')
-    const platform = ref<string>(fromQuery(route.query.platform))
-    watch(platform, (pl) => {
-        router.replace({ query: pl !== 'All' ? { platform: pl } : {} })
+    const platform = computed<string>({
+        get: () => fromQuery(route.query.platform),
+        set: (pl) => {
+            router.replace({ query: pl !== 'All' ? { platform: pl } : {} })
+        }
     })
 
     const filteredProjects = computed(() => {
