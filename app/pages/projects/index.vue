@@ -1,7 +1,7 @@
 <template>
   <div class="page">
     <section class="wrap page-head">
-      <h1 class="h-section">
+      <h1 class="h-section proj-title">
         Things I've shipped. Apps, scripts, bots and tools.
       </h1>
       <p class="page-lede">
@@ -11,16 +11,19 @@
 
     <section class="wrap proj-index">
       <div class="proj-filters">
-        <button
-          v-for="f in platformFilters"
-          :key="f"
-          :class="['proj-filter', { 'is-active': platform === f }]"
-          :aria-pressed="platform === f"
-          @click="platform = f"
-        >
-          <TechIcon :icon="FILTER_ICONS[f]" />{{ f }}
-        </button>
-        <span class="proj-filter-spacer" />
+        <!-- Only worth choosing between once there are enough projects to sort. -->
+        <template v-if="showFilters">
+          <button
+            v-for="f in platformFilters"
+            :key="f"
+            :class="['proj-filter', { 'is-active': platform === f }]"
+            :aria-pressed="platform === f"
+            @click="platform = f"
+          >
+            <TechIcon :icon="FILTER_ICONS[f]" />{{ f }}
+          </button>
+          <span class="proj-filter-spacer" />
+        </template>
         <span class="proj-filter-count">
           {{ filteredProjects.length }} {{ filteredProjects.length === 1 ? 'project' : 'projects' }}
         </span>
@@ -57,12 +60,17 @@
         PLATFORM_FILTERS.filter(f => f === 'All' || (projects.value || []).some(p => matchesPlatform(p, f.toLowerCase())))
     )
 
+    // The chips only appear from this many projects up (2026-12-04, Lucas):
+    // with five, a filter row is more to read than the list it filters.
+    const MIN_PROJECTS_FOR_FILTERS = 8
+    const showFilters = computed(() => (projects.value || []).length >= MIN_PROJECTS_FOR_FILTERS)
+
     // The filter lives in the URL so Back from a project returns to the same
     // list. Anything the URL carries that is not a real filter means "All".
     const route = useRoute()
     const router = useRouter()
     const fromQuery = (v: unknown) =>
-        (typeof v === 'string' && platformFilters.value.includes(v) ? v : 'All')
+        (showFilters.value && typeof v === 'string' && platformFilters.value.includes(v) ? v : 'All')
     const platform = computed<string>({
         get: () => fromQuery(route.query.platform),
         set: (pl) => {

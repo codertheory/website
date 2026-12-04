@@ -3,6 +3,9 @@
    Rows are .prow and app icons are .proj-thumb, both in components.css.
    ============================================================ */
 
+/* The index's H1 sets in two lines at desktop (2026-12-04): size and measure only. */
+.page-head h1.proj-title { font-size: var(--text-section); max-width: 32ch; }
+
 /* Filters */
 .proj-filters {
   display: flex; flex-wrap: wrap; align-items: center;
@@ -142,6 +145,8 @@
 /* "In depth": the markdown body, left-aligned with the column. */
 .project-writeup .detail-h2 { margin-bottom: var(--space-md); }
 .project-writeup .prose { max-width: none; margin: 0; padding: 0; }
+/* About 70 characters a line (2026-12-04; the column ran to about 88). */
+.project-writeup .prose :is(p, ul, ol, blockquote) { max-width: 48ch; }
 
 /* Prev/next between projects. */
 .project-nav {

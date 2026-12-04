@@ -12,6 +12,8 @@
   align-items: start;
 }
 .about-portrait {
+  /* Stays in view beside the long right column as it scrolls (2026-12-04). */
+  position: sticky; top: calc(var(--header-h) + var(--space-lg));
   aspect-ratio: 4 / 5;
   overflow: hidden;
   border: var(--rule-hair) solid var(--color-rule);
@@ -121,7 +123,10 @@
 .contact-form input:disabled,
 .contact-form textarea:disabled,
 .contact-form select:disabled { opacity: 0.55; cursor: not-allowed; }
-.contact-form .cf-turnstile { min-height: 65px; }
+/* Out of the grid, and so out of its two gaps, until the check asks something
+   of the visitor (2026-12-04: it left a wide gap above Send). */
+.contact-form { position: relative; }
+.contact-form .form-turnstile:not(.is-asking) { position: absolute; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none; }
 .contact-form .form-foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md); margin-top: var(--space-xs); }
 
 .contact-form a.form-hint {
@@ -273,7 +278,7 @@
 /* ---------- Narrow ---------- */
 @media (max-width: 64rem) {
   .about-grid, .contact-grid { grid-template-columns: minmax(0, 1fr); }
-  .about-portrait { max-width: 20rem; }
+  .about-portrait { position: static; max-width: 20rem; }
 }
 @media (max-width: 50rem) {
   .doc-grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); }
@@ -291,3 +296,5 @@
 
 /* Display heads built from content fields wrap rather than overflow. */
 .about-title { overflow-wrap: break-word; min-width: 0; }
+/* Two lines at desktop, so the portrait and the bio start high on the page (2026-12-04). */
+.page-head .about-title { font-size: var(--text-display-s); max-width: 36ch; }
