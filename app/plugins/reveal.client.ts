@@ -8,6 +8,7 @@
 const TARGETS = [
     '.featured-head',
     '.featured-body',
+    '.graph-body',
     '.career-head',
     '.career-body',
     '.prow-list > li',

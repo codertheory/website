@@ -2,9 +2,9 @@
   <div
     ref="root"
     :class="['panels', 'featured-panels', 'showcase', { 'is-playing': playing }]"
-    @mouseenter="hold(true)"
+    @mouseenter="hold(true); engage()"
     @mouseleave="hold(false)"
-    @focusin="hold(true)"
+    @focusin="hold(true); engage()"
     @focusout="onFocusOut"
   >
     <!-- The stage: one still per project, crossfading to whichever row is active. -->
@@ -76,10 +76,21 @@
           @mouseenter="pick(i)"
           @focusin="pick(i)"
         >
-          <ProjectRow :project="item.project" compact show-year />
+          <!-- By default: name, status, platforms and one link. -->
+          <ProjectRow :project="item.project" compact primary-only />
           <span v-if="i === active" :key="`run-${run}`" class="showcase-progress" aria-hidden="true" />
-          <div class="showcase-sum" :aria-hidden="i === active ? undefined : 'true'">
-            <p>{{ item.project.tag }}</p>
+          <!-- The open state (hover or focus; always on touch, which has neither): the
+               summary, then the year and the links the row left out. -->
+          <div class="showcase-sum">
+            <div class="showcase-sum-in">
+              <p>{{ item.project.tag }}</p>
+              <p v-if="item.year || item.more.length" class="showcase-more">
+                <time v-if="item.year" class="prow-year" :datetime="item.year">{{ item.year }}</time>
+                <a v-for="l in item.more" :key="l.href" class="prow-ext" :href="l.href" target="_blank" rel="noopener">
+                  <TechIcon :icon="linkIcon(l)" /> {{ l.label }} <ExternalIcon />
+                </a>
+              </p>
+            </div>
           </div>
         </li>
       </ul>
@@ -138,6 +149,8 @@
             shots,
             why: emphasisSegments(project.why),
             live,
+            year: projectYear(project),
+            more: splitLinks(project).more,
             domain: live?.kind === 'site' ? live.href.replace(/^https?:\/\//, '').replace(/\/$/, '') : '',
             href: `/projects/${slug}`
         }
@@ -176,10 +189,18 @@
 
     // ---- Screenshots: the active project steps through its own every 3s.
     const SHOT_MS = 3000
+    // Nothing steps on load (2026-12-04): the first hover or focus in the panel
+    // starts it, so the first screen never crossfades by itself mid-read.
+    const engaged = ref(false)
+    const engage = () => {
+        if (engaged.value) return
+        engaged.value = true
+        restartShots()
+    }
     let shotTimer: ReturnType<typeof setInterval> | undefined
     const restartShots = () => {
         clearInterval(shotTimer)
-        if (reduced.value || current.value.shots.length < 2) return
+        if (!engaged.value || reduced.value || current.value.shots.length < 2) return
         shotTimer = setInterval(() => { shot.value = (shot.value + 1) % current.value.shots.length }, SHOT_MS)
     }
     const showShot = (j: number) => { shot.value = j; restartShots() }
@@ -220,9 +241,13 @@
         if (!el || !list.value) return
         const rows = [...list.value.querySelectorAll<HTMLElement>('.showcase-row')]
         const closed = rows.reduce((h, r) => h + (r.querySelector<HTMLElement>('.prow')?.offsetHeight || 0) + 1, 0)
-        const longest = Math.max(0, ...rows.map(r => r.querySelector<HTMLElement>('.showcase-sum > p')?.scrollHeight || 0))
+        const sums = rows.map(r => r.querySelector<HTMLElement>('.showcase-sum-in')?.scrollHeight || 0)
+        // Touch has no hover, so every summary is open at once (home.css).
+        const open = window.matchMedia('(hover: none), (pointer: coarse)').matches
+            ? sums.reduce((h, n) => h + n + SUMMARY_PAD, 0)
+            : Math.max(0, ...sums) + SUMMARY_PAD
         const foot = el.querySelector<HTMLElement>('.featured-foot')?.offsetHeight || 0
-        el.style.setProperty('--showcase-min', `${Math.ceil(closed + longest + SUMMARY_PAD + foot)}px`)
+        el.style.setProperty('--showcase-min', `${Math.ceil(closed + open + foot)}px`)
     }
     let ro: ResizeObserver | undefined
     onMounted(() => {

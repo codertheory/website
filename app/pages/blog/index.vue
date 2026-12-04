@@ -1,7 +1,7 @@
 <template>
   <div class="page">
     <section class="wrap page-head">
-      <h1 class="h-section">
+      <h1 class="h-section blog-title">
         Writing about the things I build and why I built them that way.
       </h1>
     </section>
