@@ -29,7 +29,7 @@ The locked system. Every Hallmark run reads this first and pages share it. Chang
 Spacing `--space-3xs`…`--space-4xl` (2 4 8 12 16 24 40 64 96 144), type `--text-*`, `--dur-*`, `--ease-*` live in tokens.css. Every padding, margin and gap is a token.
 
 ## Meanings
-- Amber is a person: Lucas, his status, the one primary action. Cool is a record: a date, a year, a version, a domain. Never swap them. The wordmark's `.dev` is not a record: it is grey (`--color-muted`), as on the live site (2026-12-02, by request).
+- Amber is a person: Lucas, his status, the one primary action. Cool is a record: a date, a year, a version, a domain. Never swap them. Cool is a quiet slate, not a link blue (2026-12-04, Lucas: the old oklch 0.14-chroma blue read as links and clashed with the amber; now light oklch(48% 0.045 240), dark oklch(76% 0.04 235)). The wordmark's `.dev` is not a record: it is grey (`--color-muted`), as on the live site (2026-12-02, by request).
 - Since 2026-12-02 the site is mono (Hack Nerd Font Mono) except reading copy, which is IBM Plex Sans. What a system wrote (dates, years, versions, domains) is still marked by colour (`--color-cool`) and tabular figures, not by face.
 
 ## Type

@@ -47,7 +47,7 @@
   --color-accent-text: oklch(50% 0.12 70);    /* amber that is read */
   --color-accent-soft: oklch(94% 0.05 85);
   --color-focus: oklch(50% 0.14 70);
-  --color-cool: oklch(50% 0.14 250); --color-cool-soft: oklch(94% 0.03 245);
+  --color-cool: oklch(48% 0.045 240); --color-cool-soft: oklch(94% 0.03 245);
   --color-ok: oklch(46% 0.12 150); --color-ok-soft: oklch(94% 0.04 150);
   --color-bad: oklch(50% 0.17 25); --color-bad-soft: oklch(94% 0.03 25);
   --color-mark: var(--color-accent-text);     /* the logo on paper */
@@ -91,7 +91,7 @@
   --color-accent: oklch(82% 0.15 80); --color-accent-ink: oklch(18% 0.04 75);
   --color-accent-text: oklch(82% 0.15 80); --color-accent-soft: oklch(29% 0.05 80);
   --color-focus: oklch(82% 0.15 80);
-  --color-cool: oklch(77% 0.12 245); --color-cool-soft: oklch(29% 0.05 245);
+  --color-cool: oklch(76% 0.04 235); --color-cool-soft: oklch(29% 0.05 245);
   --color-ok: oklch(76% 0.15 150); --color-ok-soft: oklch(24.5% 0.03 150);
   --color-bad: oklch(70% 0.17 25); --color-bad-soft: oklch(24.5% 0.035 25);
   --color-mark: var(--color-accent);
