@@ -390,6 +390,14 @@
   transition-delay: var(--dur-micro);
 }
 .showcase-row.is-active .showcase-sum-in > p.showcase-more { visibility: visible; transition-delay: 0s; }
+/* Touch has no hover or focus to open a row (2026-12-04, Lucas): every row
+   shows its full content, summary, year and all links, and a tap goes straight
+   to the project. */
+@media (hover: none), (pointer: coarse) {
+  .showcase-sum { grid-template-rows: 1fr; }
+  .showcase-sum-in { padding-bottom: var(--space-md); opacity: 1; transform: none; }
+  .showcase-sum-in > p.showcase-more { visibility: visible; }
+}
 .featured-foot {
   flex: none;
   display: flex; align-items: center; justify-content: flex-end;

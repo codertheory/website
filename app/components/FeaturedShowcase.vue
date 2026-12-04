@@ -75,13 +75,11 @@
           :class="['showcase-row', { 'is-active': i === active }]"
           @mouseenter="pick(i)"
           @focusin="pick(i)"
-          @pointerdown.capture="onPointerDown($event, i)"
-          @click.capture="onTapRow"
         >
           <!-- By default: name, status, platforms and one link. -->
           <ProjectRow :project="item.project" compact primary-only />
           <span v-if="i === active" :key="`run-${run}`" class="showcase-progress" aria-hidden="true" />
-          <!-- The open state (hover, focus, or a first tap on touch): the
+          <!-- The open state (hover or focus; always on touch, which has neither): the
                summary, then the year and the links the row left out. -->
           <div class="showcase-sum">
             <div class="showcase-sum-in">
@@ -207,19 +205,6 @@
     }
     const showShot = (j: number) => { shot.value = j; restartShots() }
 
-    // ---- Touch: there is no hover, so the first tap on a row opens it (its
-    // summary, year and other links) and a second tap goes to the project. A
-    // row's own link (the store or the site) always opens straight away.
-    let tapOpens = false
-    const onPointerDown = (e: PointerEvent, i: number) => { tapOpens = e.pointerType === 'touch' && i !== active.value }
-    const onTapRow = (e: MouseEvent) => {
-        if (!tapOpens) return
-        tapOpens = false
-        if ((e.target as HTMLElement).closest('.prow-ext')) return
-        e.preventDefault()
-        e.stopPropagation()
-    }
-
     // ---- Tilt: the stage leans a degree or two toward a fine pointer.
     const stage = ref<HTMLElement>()
     let canTilt = false
@@ -256,9 +241,13 @@
         if (!el || !list.value) return
         const rows = [...list.value.querySelectorAll<HTMLElement>('.showcase-row')]
         const closed = rows.reduce((h, r) => h + (r.querySelector<HTMLElement>('.prow')?.offsetHeight || 0) + 1, 0)
-        const longest = Math.max(0, ...rows.map(r => r.querySelector<HTMLElement>('.showcase-sum-in')?.scrollHeight || 0))
+        const sums = rows.map(r => r.querySelector<HTMLElement>('.showcase-sum-in')?.scrollHeight || 0)
+        // Touch has no hover, so every summary is open at once (home.css).
+        const open = window.matchMedia('(hover: none), (pointer: coarse)').matches
+            ? sums.reduce((h, n) => h + n + SUMMARY_PAD, 0)
+            : Math.max(0, ...sums) + SUMMARY_PAD
         const foot = el.querySelector<HTMLElement>('.featured-foot')?.offsetHeight || 0
-        el.style.setProperty('--showcase-min', `${Math.ceil(closed + longest + SUMMARY_PAD + foot)}px`)
+        el.style.setProperty('--showcase-min', `${Math.ceil(closed + open + foot)}px`)
     }
     let ro: ResizeObserver | undefined
     onMounted(() => {
