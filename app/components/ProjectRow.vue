@@ -23,8 +23,8 @@
         <span class="icon-list">
           <span v-for="pl in (project.platforms || [])" :key="pl" class="icon-item"><TechIcon :name="pl" />{{ pl }}</span>
         </span>
-        <a v-if="external" class="prow-ext" :href="external.href" target="_blank" rel="noopener">
-          <TechIcon :icon="linkIcon(external)" /> {{ external.label }} <ExternalIcon />
+        <a v-for="l in external" :key="l.href" class="prow-ext" :href="l.href" target="_blank" rel="noopener">
+          <TechIcon :icon="linkIcon(l)" /> {{ l.label }} <ExternalIcon />
         </a>
       </p>
       <p v-if="showStack && project.stack?.length" class="prow-stack icon-list">
@@ -80,10 +80,16 @@
     const transitProject = useState<string | null>('transit-project', () => null)
     const inTransit = computed(() => transitProject.value === slug.value)
 
-    // The whole row opens the project page. The one link that leaves the site
-    // (play it, get it) sits on top as its own target, so someone who came for
-    // the product does not need the detail page to find the door.
-    const external = computed(() =>
-        (props.project.links || []).find(l => (l.kind === 'site' || l.kind === 'store') && /^https?:\/\//.test(l.href)) || null
-    )
+    // The whole row opens the project page. The links that leave the site (play
+    // it, get it) sit on top as their own targets, so someone who came for the
+    // product does not need the detail page to find the door: the project's
+    // site, then every store listing that is a real address (a closed beta that
+    // points at a page here is left to the project page).
+    const isWeb = (href: string) => /^https?:\/\//.test(href)
+    const external = computed(() => {
+        const links = props.project.links || []
+        const site = links.find(l => l.kind === 'site' && isWeb(l.href))
+        const stores = links.filter(l => l.kind === 'store' && isWeb(l.href))
+        return [...(site ? [site] : []), ...stores]
+    })
 </script>

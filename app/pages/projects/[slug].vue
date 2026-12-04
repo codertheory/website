@@ -146,10 +146,7 @@
         if (!p) showError(createError({ statusCode: 404, statusMessage: 'Project not found' }))
     })
 
-    const whySegments = computed(() => {
-        const why = project.value?.why || ''
-        return why.split('*').map((text, i) => ({ text, em: i % 2 === 1 }))
-    })
+    const whySegments = computed(() => emphasisSegments(project.value?.why))
 
     // Every way to use the thing (play it, install it) sits in the header, where
     // a visitor who came for the product sees it first. A project with no such
