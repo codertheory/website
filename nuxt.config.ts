@@ -1,6 +1,12 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 import type { ThemeRegistrationRaw } from 'shiki'
+import { readdirSync } from 'node:fs'
 import { ALL_ICONS } from './app/data/icons'
+
+// One prerendered page per project file, so a new project needs no config change.
+const projectRoutes = readdirSync('./content/projects')
+    .filter(f => f.endsWith('.md'))
+    .map(f => `/projects/${f.slice(0, -3)}`)
 
 const codertheoryDark = {
     name: 'codertheory-dark',
@@ -43,7 +49,6 @@ export default defineNuxtConfig({
         // The home page (age-dependent "now" strip), /contact, /search, /api
         // and /blog (empty collection, so nothing to crawl) stay dynamic.
         '/projects': {prerender: true},
-        '/projects/**': {prerender: true},
         '/about': {prerender: true},
         '/now': {prerender: true},
         '/uses': {prerender: true},
@@ -74,6 +79,7 @@ export default defineNuxtConfig({
     },
 
     nitro: {
+        prerender: {routes: projectRoutes},
         experimental: {
             tasks: true
         },
