@@ -83,7 +83,7 @@
                summary, then the year and the links the row left out. -->
           <div class="showcase-sum">
             <div class="showcase-sum-in">
-              <p :aria-hidden="i === active ? undefined : 'true'">{{ item.project.tag }}</p>
+              <p>{{ item.project.tag }}</p>
               <p v-if="item.year || item.more.length" class="showcase-more">
                 <time v-if="item.year" class="prow-year" :datetime="item.year">{{ item.year }}</time>
                 <a v-for="l in item.more" :key="l.href" class="prow-ext" :href="l.href" target="_blank" rel="noopener">
