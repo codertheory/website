@@ -17,7 +17,7 @@
           </NuxtLink>
           <a class="hero-github" href="https://github.com/codertheory/" target="_blank" rel="noopener"><TechIcon :icon="UI_ICONS.github" /> GitHub</a>
         </div>
-        <!-- Now strip: what he is on while looking, beside his status (2026-12-09). -->
+        <!-- Now strip: what he is on while looking, under his status (2026-12-09). -->
         <div v-if="now && nowIsFresh" class="now-wrap">
           <component :is="now.href ? 'a' : 'div'" :href="now.href || undefined" class="now-strip">
             <span class="now-label">Now</span>
