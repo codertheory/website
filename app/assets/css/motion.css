@@ -32,13 +32,15 @@
 /* ---------- Home: the first screen arrives in order, once ---------- */
 @keyframes rise { from { opacity: 0; transform: translateY(var(--move-m)); } }
 .home .hero-id,
+.home .now-wrap,
 .home .hero-aside {
   animation: rise var(--dur-long) var(--ease-out) backwards;
   animation-delay: calc(var(--i, 0) * var(--stagger));
 }
 .home .hero-line { display: block; }
 .home .hero-id { --i: 3; }
-.home .hero-aside { --i: 4; }
+.home .now-wrap { --i: 4; }
+.home .hero-aside { --i: 5; }
 
 /* The amber underline under "Type", as on the old site: one stroke drawn
    left to right. In the typed slogan (HeroSlogan) it draws once "Type" is in. */
@@ -147,7 +149,7 @@ body.no-bulb-anim .hs-dot { opacity: 0.7 !important; }
   .hs-gear-a, .hs-gear-b, .hs-dot { animation: none !important; }
   .hs-dot { opacity: 0.7 !important; }
   .reveal-on [data-reveal]:not(.is-in) { opacity: 1; transform: none; }
-  .home .hero-id, .home .hero-aside { animation: none; }
+  .home .hero-id, .home .now-wrap, .home .hero-aside { animation: none; }
   .typed-caret { display: none; }
   .scribble svg path { animation: none; }
 }

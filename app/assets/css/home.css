@@ -453,7 +453,9 @@
 }
 
 /* ---------- Now ---------- */
-.now-wrap { margin-top: calc(var(--space-xl) + 10px); }
+/* In the hero, under the name row: sized to its words and centred like the
+   rest of the stack, but read left to right inside. */
+.now-wrap { width: fit-content; max-width: 100%; text-align: left; }
 .now-strip {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
