@@ -17,6 +17,21 @@
           </NuxtLink>
           <a class="hero-github" href="https://github.com/codertheory/" target="_blank" rel="noopener"><TechIcon :icon="UI_ICONS.github" /> GitHub</a>
         </div>
+        <!-- Now strip: what he is on while looking, beside his status (2026-12-09). -->
+        <div v-if="now && nowIsFresh" class="now-wrap">
+          <component :is="now.href ? 'a' : 'div'" :href="now.href || undefined" class="now-strip">
+            <span class="now-label">Now</span>
+            <span class="what">
+              <strong>{{ now.focus }}</strong> {{ now.what }}
+            </span>
+            <ClientOnly>
+              <span class="ago measured">updated {{ relativeTime(now.updatedAt) }}</span>
+              <template #fallback>
+                <span class="ago measured">updated {{ now.updatedAt }}</span>
+              </template>
+            </ClientOnly>
+          </component>
+        </div>
         <!-- Phones only: the stack is too tall there for the showcase to peek
              in, so the apps themselves sit in the first screen as a row. -->
         <nav v-if="featured.length" class="hero-work" aria-label="Projects">
@@ -49,21 +64,6 @@
           start="shiritori"
           :hero-stills="{ shiritori: '/shots/shiritori-lobby-hero.webp' }"
         />
-      </div>
-      <!-- Now strip -->
-      <div v-if="now && nowIsFresh" class="now-wrap">
-        <component :is="now.href ? 'a' : 'div'" :href="now.href || undefined" class="now-strip">
-          <span class="now-label">Now</span>
-          <span class="what">
-            <strong>{{ now.focus }}</strong> {{ now.what }}
-          </span>
-          <ClientOnly>
-            <span class="ago measured">updated {{ relativeTime(now.updatedAt) }}</span>
-            <template #fallback>
-              <span class="ago measured">updated {{ now.updatedAt }}</span>
-            </template>
-          </ClientOnly>
-        </component>
       </div>
     </section>
 
