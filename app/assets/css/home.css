@@ -472,6 +472,10 @@ a.now-strip:hover { border-color: var(--color-rule-2); }
 .now-label { font-weight: 500; color: var(--color-ink); }
 .now-strip strong { font-weight: 500; color: var(--color-ink); }
 .now-strip .ago { color: var(--color-cool); white-space: nowrap; }
+/* The page is prerendered, so the date arrives as "updated 2026-12-04" (18
+   characters) and becomes "updated 6d ago" in the browser. Mono, so 18ch holds
+   either and the centred strip keeps its width instead of jumping on load. */
+.now-strip .ago { min-width: 18ch; text-align: right; }
 
 /* ---------- The path (CareerTimeline) ----------
    A sibling of the project showcase on the tinted band: the roles on a
@@ -654,6 +658,7 @@ a.now-strip:hover { border-color: var(--color-rule-2); }
   .graph-body .contrib-wrap { width: 100%; }
   .showcase-why { padding: var(--space-md); }
   .now-strip { grid-template-columns: minmax(0, 1fr); gap: var(--space-xs); }
+  .now-strip .ago { min-width: 0; text-align: left; }
   .career-pick { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs); }
   .closing { flex-direction: column; align-items: flex-start; }
   .featured-list { padding-inline: var(--space-md); }
